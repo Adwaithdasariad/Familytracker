@@ -12,31 +12,52 @@
  --purple:#7952d6;--teal:#13a89e;--orange:#ef9842;--pink:#d85c9d;
 }
 *{box-sizing:border-box}
+
 body{
  margin:0;
- background-color:#eaf5eb;
+ background:
+  radial-gradient(
+   ellipse at 15% 15%,
+   rgba(25,135,84,.16),
+   transparent 38%
+  ),
+  radial-gradient(
+   ellipse at 85% 85%,
+   rgba(190,150,65,.12),
+   transparent 35%
+  ),
+  linear-gradient(
+   135deg,
+   #101d2b,
+   #172b35 50%,
+   #10251f
+  );
  color:var(--dark);
  font-family:Arial,sans-serif;
  position:relative;
 }
 
+/* Sophisticated financial chart background */
 body::before{
  content:"";
  position:fixed;
  inset:0;
  pointer-events:none;
  z-index:0;
- opacity:0.18;
+ opacity:.25;
+
  background-image:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Ctext x='10' y='65' font-size='48' font-weight='bold' fill='%23147841'%3E%24%3C/text%3E%3Ctext x='95' y='120' font-size='48' font-weight='bold' fill='%23147841'%3E%E2%82%AC%3C/text%3E%3C/svg%3E");
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260'%3E%3Cg fill='none' stroke='%23c5a45d' stroke-width='1.5' opacity='.8'%3E%3Cpath d='M15 210 L70 175 L115 190 L165 125 L210 145 L275 65'/%3E%3Cpath d='M15 225H300 M15 35V225' opacity='.35'/%3E%3Cpath d='M35 200V225 M85 185V225 M135 155V225 M185 130V225 M235 105V225' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23c5a45d' opacity='.75'%3E%3Ccircle cx='70' cy='175' r='4'/%3E%3Ccircle cx='165' cy='125' r='4'/%3E%3Ccircle cx='275' cy='65' r='4'/%3E%3C/g%3E%3Ctext x='225' y='245' font-size='23' fill='%23c5a45d'%3E$%3C/text%3E%3C/svg%3E");
+
  background-repeat:repeat;
- background-size:180px 140px;
+ background-size:320px 260px;
 }
 
 header,main,footer{
  position:relative;
  z-index:1;
 }
+
 header{
  background:linear-gradient(110deg,#192640,#315bea,#7952d6);
  color:white;padding:22px
