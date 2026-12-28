@@ -3,761 +3,321 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family360</title>
 <style>
-:root {
-  --blue:#315bea;
-  --dark:#17233d;
-  --bg:#f4f6fb;
-  --white:#fff;
-  --muted:#68748a;
-  --border:#e3e8f1;
-  --red:#d94343;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
-header {
-  background:var(--dark);
-  color:white;
-  padding:22px;
-}
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-header h1 {margin:0;font-size:25px}
-header p {margin:5px 0 0;color:#c7d1e5;font-size:13px}
-main {max-width:1100px;margin:24px auto;padding:0 16px}
-nav {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-}
-nav button {
-  background:white;
-  color:var(--dark);
-  border:1px solid var(--border);
-}
-nav button.active {
-  background:var(--blue);
-  color:white;
-}
-button {
-  border:0;
-  padding:11px 15px;
-  border-radius:9px;
-  cursor:pointer;
-  font-weight:bold;
-  background:var(--blue);
-  color:white;
-}
-button:hover {opacity:.9}
-button.danger {background:var(--red)}
-button.secondary {
-  background:#e9edfa;
-  color:var(--dark);
-}
-button.small {padding:7px 10px;font-size:12px}
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:19px;
-  margin-bottom:17px;
-  box-shadow:0 3px 12px rgba(20,40,80,.035);
-}
-.card h2,.card h3 {margin-top:0}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:14px;
-}
-.stat {
-  background:white;
-  padding:20px;
-  border-radius:13px;
-  border:1px solid var(--border);
-}
-.stat p {color:var(--muted);margin:0 0 9px}
-.stat strong {font-size:25px}
-.person-card {border-top:4px solid var(--blue)}
-form {display:grid;gap:12px}
-input,select {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  font-size:15px;
-  background:white;
-}
-label {font-size:13px;font-weight:bold}
-.field {display:grid;gap:6px}
-.form-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:12px;
-}
-table {width:100%;border-collapse:collapse}
-th,td {
-  text-align:left;
-  padding:12px 9px;
-  border-bottom:1px solid var(--border);
-  font-size:14px;
-}
-th {color:var(--muted);font-size:12px}
-.table-wrap {overflow-x:auto}
-.muted {color:var(--muted)}
-.hidden {display:none!important}
-.member-row {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
-.member-row input {flex:1;min-width:150px}
-.category-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:10px 0;
-  border-bottom:1px solid var(--border);
-}
-.category-row strong {white-space:nowrap}
-.notice {
-  background:#fff7df;
-  border:1px solid #f0dfaa;
-  padding:12px;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.5;
-}
-.empty {padding:18px;text-align:center;color:var(--muted)}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:25px;
-}
-@media(max-width:600px) {
-  header {padding:17px}
-  main {margin-top:16px}
-  .card {padding:15px}
-  th,td {padding:9px 7px}
-}
+:root{--blue:#315bea;--dark:#192640;--bg:#f3f5fa;--line:#e3e7ef;--muted:#718096;--red:#d94343}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;padding:22px}
+.header{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:1100px;margin:25px auto;padding:0 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e8edfa;color:var(--dark)}
+button.danger{background:var(--red)}
+button.small{padding:7px 10px;font-size:12px}
+nav button{background:white;color:var(--dark);border:1px solid var(--line)}
+nav button.active{background:var(--blue);color:white}
+.card,.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.stat p{color:var(--muted);margin:0 0 9px}.stat strong{font-size:24px}
+.person{border-top:4px solid var(--blue)}
+form{display:grid;gap:12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.field{display:grid;gap:6px}
+label{font-size:13px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font-size:15px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-size:12px}
+.member-row{display:flex;gap:9px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.member-row input{flex:1;min-width:140px}
+.category-card{padding:13px;background:#f8f9fc;border-radius:9px;margin:10px 0}
+.category-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.notice{padding:13px;border-radius:9px;background:#fff6dd;border:1px solid #f0dfaa;font-size:13px;line-height:1.5}
+.empty{text-align:center;color:var(--muted);padding:20px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{padding:17px}main{margin-top:15px}.card{padding:14px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="header-inner">
-    <div>
-      <h1>Family360</h1>
-      <p>Your family expense manager</p>
-    </div>
-    <span>🏠</span>
-  </div>
+ <div class="header">
+  <div><h1>Family360</h1><p>Your family expense manager</p></div>
+  <span>🏠</span>
+ </div>
 </header>
 
 <main>
-  <nav>
-    <button class="active" data-tab="dashboard">Dashboard</button>
-    <button data-tab="expenses">Expenses</button>
-    <button data-tab="settings">Settings</button>
-  </nav>
+<nav>
+ <button class="active" data-page="dashboard">Dashboard</button>
+ <button data-page="expenses">Expenses</button>
+ <button data-page="people">People</button>
+ <button data-page="reports">Reports</button>
+ <button data-page="settings">Settings</button>
+</nav>
 
-  <section id="dashboard">
-    <h2>Family Dashboard</h2>
-    <div class="grid" id="stats"></div>
+<section id="dashboard">
+ <h2>Family Dashboard</h2>
+ <div class="grid" id="stats"></div>
+ <div class="card"><h3>Family Members</h3><div class="grid" id="memberCards"></div></div>
+ <div class="card"><h3>Recent Purchases</h3><div class="table-wrap"><table>
+ <thead><tr><th>Purchase</th><th>Person</th><th>Category</th><th>Amount</th><th>Date</th></tr></thead>
+ <tbody id="recent"></tbody></table></div></div>
+</section>
 
-    <div class="card">
-      <h3>Family Members</h3>
-      <div class="grid" id="memberCards"></div>
-    </div>
+<section id="expenses" class="hidden">
+ <h2>Expenses</h2>
+ <div class="card">
+ <h3>Add a Purchase</h3>
+ <form id="expenseForm">
+ <div class="fields">
+ <div class="field"><label for="description">Purchase name</label><input id="description" required maxlength="100" placeholder="Example: Groceries"></div>
+ <div class="field"><label for="amount">Amount ($)</label><input id="amount" type="number" min=".01" step=".01" required></div>
+ <div class="field"><label for="person">Purchased by</label><select id="person" required></select></div>
+ <div class="field"><label for="category">Category</label><select id="category" required></select></div>
+ <div class="field"><label for="type">Expense type</label><select id="type"><option value="individual">Individual</option><option value="household">Household</option></select></div>
+ <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+ </div>
+ <button type="submit">Add Purchase</button>
+ </form>
+ </div>
+ <div class="card"><h3>Full Expense History</h3><div class="table-wrap"><table>
+ <thead><tr><th>Purchase</th><th>Person</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
+ <tbody id="history"></tbody></table></div></div>
+</section>
 
-    <div class="card">
-      <h3>Recent Expenses</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Purchase</th>
-              <th>Person</th>
-              <th>Category</th>
-              <th>Amount</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="recentExpenses"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+<section id="people" class="hidden">
+ <h2>Manage Family Members</h2>
+ <div class="card">
+ <p class="muted">Add people, change names, or archive a person. Archived people's old purchases remain available in reports.</p>
+ <div id="peopleList"></div>
+ <form id="addPerson">
+ <div class="field"><label for="newPerson">New person's name</label><input id="newPerson" maxlength="40" required placeholder="Enter a name"></div>
+ <button type="submit">+ Add Person</button>
+ </form>
+ </div>
+</section>
 
-  <section id="expenses" class="hidden">
-    <h2>Manage Expenses</h2>
+<section id="reports" class="hidden">
+ <h2>Individual Spending Reports</h2>
+ <div class="card">
+ <div class="field"><label for="reportPerson">Choose a person</label><select id="reportPerson"></select></div>
+ <div id="personReport"></div>
+ </div>
+</section>
 
-    <div class="card">
-      <h3>Add a Purchase</h3>
-      <form id="expenseForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="description">What was purchased?</label>
-            <input id="description" required maxlength="100"
-              placeholder="Example: School supplies">
-          </div>
-          <div class="field">
-            <label for="amount">Amount ($)</label>
-            <input id="amount" type="number" min="0.01"
-              step="0.01" required placeholder="0.00">
-          </div>
-          <div class="field">
-            <label for="person">Who purchased it?</label>
-            <select id="person" required></select>
-          </div>
-          <div class="field">
-            <label for="category">Category</label>
-            <select id="category" required></select>
-          </div>
-          <div class="field">
-            <label for="type">Expense type</label>
-            <select id="type">
-              <option value="individual">Individual</option>
-              <option value="household">Household</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="date">Purchase date</label>
-            <input id="date" type="date" required>
-          </div>
-        </div>
-        <button type="submit">Add Expense</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h3>Expense History</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Purchase</th>
-              <th>Person</th>
-              <th>Category</th>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Date</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="expenseHistory"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="settings" class="hidden">
-    <h2>Settings</h2>
-
-    <div class="card">
-      <h3>Manage Family Members</h3>
-      <p class="muted">
-        Change a name to update it throughout Family360.
-        Removing a member archives them so their old purchases
-        remain in your history.
-      </p>
-      <div id="memberSettings"></div>
-
-      <form id="addMemberForm">
-        <div class="field">
-          <label for="newMember">Add another person</label>
-          <input id="newMember" required maxlength="40"
-            placeholder="Enter person's name">
-        </div>
-        <button type="submit">+ Add Family Member</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h3>Spending by Person and Category</h3>
-      <p class="muted">
-        Choose a person to see their purchases organized by category.
-      </p>
-      <div class="field">
-        <label for="categoryPerson">Select person</label>
-        <select id="categoryPerson"></select>
-      </div>
-      <div id="categoryBreakdown"></div>
-    </div>
-
-    <div class="card">
-      <h3>Manage History</h3>
-      <p>Remove individual purchases from the Expenses tab, or clear all expense records below.</p>
-      <div class="notice">
-        Clearing history permanently removes all saved expense records
-        from this browser. Family member names will remain.
-      </div>
-      <br>
-      <button class="danger" id="clearHistory">
-        Clear All Expense History
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Data and Storage</h3>
-      <p class="muted">
-        Family360 currently saves data in this browser on this device.
-        Clearing browser storage or changing devices can affect access
-        to your saved information.
-      </p>
-      <button class="secondary" id="exportData">Download Backup</button>
-    </div>
-  </section>
+<section id="settings" class="hidden">
+ <h2>Settings</h2>
+ <div class="card">
+ <h3>Manage Categories</h3>
+ <p class="muted">Create your own categories for purchases. Examples: Groceries, Clothing, School, Travel, Technology.</p>
+ <div id="categoryList"></div>
+ <form id="addCategory">
+ <div class="field"><label for="newCategory">New category</label><input id="newCategory" maxlength="35" required placeholder="Example: Pets"></div>
+ <button type="submit">+ Add Category</button>
+ </form>
+ </div>
+ <div class="card">
+ <h3>Manage Expense History</h3>
+ <p>Delete one purchase from the Expenses page, or restart your expense tracking below.</p>
+ <div class="notice">Clearing history permanently removes every saved purchase from this browser. It does not remove family members or categories.</div><br>
+ <button class="danger" id="clearHistory">Clear All Expense History</button>
+ </div>
+ <div class="card">
+ <h3>Backup Your Data</h3>
+ <p class="muted">Download a backup before making major changes.</p>
+ <button class="secondary" id="backup">Download Backup</button>
+ </div>
+</section>
 </main>
-
 <footer>Family360 · Family Expense Manager</footer>
 
 <script>
-const STORAGE_KEY = "family360_data_v3";
-const OLD_KEY = "family360_data_v2";
+const KEY="family360_complete_v4";
+const OLD="family360_data_v2";
+const START_CATEGORIES=["Groceries","Dining","Transportation","Clothing","School","Entertainment","Household","Health","Technology","Other"];
+const today=()=>new Date().toISOString().slice(0,10);
+const id=()=>crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random();
 
-const DEFAULT_CATEGORIES = [
-  "Groceries",
-  "Dining",
-  "Transportation",
-  "Clothing",
-  "School",
-  "Entertainment",
-  "Household",
-  "Health",
-  "Technology",
-  "Other"
-];
-
-const today = () => new Date().toISOString().slice(0,10);
-
-function makeId() {
-  return (crypto.randomUUID)
-    ? crypto.randomUUID()
-    : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+function fresh(){
+ return {
+  members:["Person 1","Person 2","Person 3","Person 4"].map(name=>({id:id(),name,archived:false})),
+  categories:START_CATEGORIES.map(name=>({id:id(),name})),
+  expenses:[]
+ };
 }
-
-function createDefaultData() {
-  return {
-    members: [
-      {id:makeId(),name:"Person 1",archived:false},
-      {id:makeId(),name:"Person 2",archived:false},
-      {id:makeId(),name:"Person 3",archived:false},
-      {id:makeId(),name:"Person 4",archived:false}
-    ],
-    expenses:[],
-    categories:[...DEFAULT_CATEGORIES]
-  };
-}
-
-function migrateOldData(old) {
-  const data = createDefaultData();
-
-  if (!old || !Array.isArray(old.expenses)) return data;
-
-  if (Array.isArray(old.names)) {
-    data.members = old.names.map(name => ({
-      id:makeId(),
-      name:String(name || "Family Member"),
-      archived:false
-    }));
-  }
-
-  data.expenses = old.expenses.map(expense => {
-    const index = Number(expense.person) || 0;
-    while (data.members.length <= index) {
-      data.members.push({
-        id:makeId(),
-        name:"Person " + (data.members.length + 1),
-        archived:false
-      });
-    }
-
-    return {
-      id:expense.id || makeId(),
-      description:expense.description || "Previous purchase",
-      amount:Number(expense.amount) || 0,
-      memberId:data.members[index].id,
-      category:expense.category || "Other",
-      type:expense.type || "individual",
-      date:expense.date || today()
-    };
+function migrate(old){
+ let d=fresh();
+ if(!old)return d;
+ if(Array.isArray(old.names)){
+  d.members=old.names.map(name=>({id:id(),name:String(name),archived:false}));
+ }
+ if(Array.isArray(old.expenses)){
+  d.expenses=old.expenses.map(e=>{
+   let n=Number(e.person)||0;
+   while(d.members.length<=n)d.members.push({id:id(),name:"Person "+(d.members.length+1),archived:false});
+   return {id:e.id||id(),description:e.description||"Previous purchase",amount:Number(e.amount)||0,memberId:d.members[n].id,category:e.category||"Other",type:e.type||"individual",date:e.date||today()};
   });
-
-  return data;
+ }
+ return d;
 }
-
-function loadData() {
-  try {
-    const current = localStorage.getItem(STORAGE_KEY);
-    if (current) {
-      const parsed = JSON.parse(current);
-      if (parsed.members && parsed.expenses) return parsed;
-    }
-
-    const old = localStorage.getItem(OLD_KEY);
-    if (old) {
-      const migrated = migrateOldData(JSON.parse(old));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-      return migrated;
-    }
-  } catch(error) {
-    alert("There was a problem loading saved data. Your old data has not intentionally been deleted.");
+function load(){
+ try{
+  let saved=localStorage.getItem(KEY);
+  if(saved){
+   let d=JSON.parse(saved);
+   if(d.members&&d.categories&&d.expenses)return d;
   }
-  return createDefaultData();
+  let old=localStorage.getItem(OLD);
+  if(old){let d=migrate(JSON.parse(old));localStorage.setItem(KEY,JSON.stringify(d));return d;}
+ }catch(e){alert("Could not read saved information. Please keep your existing backup if you have one.");}
+ return fresh();
 }
+let data=load();
+const $=id=>document.getElementById(id);
+const active=()=>data.members.filter(m=>!m.archived);
+const member=id=>data.members.find(m=>m.id===id);
+const personName=id=>member(id)?.name||"Former Member";
+const money=n=>"$"+Number(n||0).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 
-let familyData = loadData();
-
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(familyData));
+function renderSelects(){
+ let p=$("person"),r=$("reportPerson"),old=p.value,oldr=r.value;
+ p.innerHTML=active().map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+ r.innerHTML=data.members.map(m=>`<option value="${m.id}">${esc(m.name)}${m.archived?" (archived)":""}</option>`).join("");
+ if(active().some(m=>m.id===old))p.value=old;
+ if(data.members.some(m=>m.id===oldr))r.value=oldr;
+ $("category").innerHTML=data.categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
 }
-
-function money(amount) {
-  return "$" + Number(amount || 0).toFixed(2);
+function renderDashboard(){
+ let total=data.expenses.reduce((s,e)=>s+e.amount,0);
+ let individual=data.expenses.filter(e=>e.type==="individual").reduce((s,e)=>s+e.amount,0);
+ $("stats").innerHTML=`
+ <div class="stat"><p>Household Total</p><strong>${money(total)}</strong></div>
+ <div class="stat"><p>Individual Purchases</p><strong>${money(individual)}</strong></div>
+ <div class="stat"><p>Number of Purchases</p><strong>${data.expenses.length}</strong></div>
+ <div class="stat"><p>Active Members</p><strong>${active().length}</strong></div>`;
+ $("memberCards").innerHTML=active().map(m=>{
+  let n=data.expenses.filter(e=>e.memberId===m.id&&e.type==="individual").reduce((s,e)=>s+e.amount,0);
+  return `<div class="stat person"><p>${esc(m.name)}</p><strong>${money(n)}</strong><p class="muted">Individual purchases</p></div>`;
+ }).join("")||'<p class="empty">Add a person to begin.</p>';
+ let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ $("recent").innerHTML=list.map(e=>`<tr><td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No purchases yet.</td></tr>';
 }
-
-function activeMembers() {
-  return familyData.members.filter(member => !member.archived);
+function renderHistory(){
+ let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
+ $("history").innerHTML=list.map(e=>`<tr>
+ <td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${esc(e.type)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td>
+ <td><button class="danger small" onclick="deleteExpense('${e.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No expense history.</td></tr>';
 }
-
-function getMember(id) {
-  return familyData.members.find(member => member.id === id);
+function renderPeople(){
+ $("peopleList").innerHTML=data.members.map(m=>`<div class="member-row">
+ <input aria-label="Member name" maxlength="40" value="${esc(m.name)}" ${m.archived?"disabled":""} onchange="renamePerson('${m.id}',this.value)">
+ ${m.archived?'<span class="muted">Archived</span>':`<button class="danger small" onclick="archivePerson('${m.id}')">Remove</button>`}
+ </div>`).join("");
 }
-
-function memberName(id) {
-  const member = getMember(id);
-  return member ? member.name : "Former Member";
+function renderCategories(){
+ $("categoryList").innerHTML=data.categories.map(c=>`<div class="member-row">
+ <input aria-label="Category name" maxlength="35" value="${esc(c.name)}" onchange="renameCategory('${c.id}',this.value)">
+ <button class="danger small" onclick="deleteCategory('${c.id}')">Delete</button>
+ </div>`).join("");
 }
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function renderReport(){
+ let who=$("reportPerson").value;
+ let m=member(who);
+ if(!m){$("personReport").innerHTML='<p class="empty">No person selected.</p>';return;}
+ let purchases=data.expenses.filter(e=>e.memberId===who);
+ let total=purchases.filter(e=>e.type==="individual").reduce((s,e)=>s+e.amount,0);
+ let months=new Set(purchases.map(e=>e.date.slice(0,7))).size;
+ let average=months?total/months:0;
+ let html=`<div class="grid"><div class="stat"><p>Total individual purchases</p><strong>${money(total)}</strong></div><div class="stat"><p>Average per active purchase month</p><strong>${money(average)}</strong></div><div class="stat"><p>Number of purchases</p><strong>${purchases.length}</strong></div></div>`;
+ html+=`<h3>Purchases by Category</h3>`;
+ data.categories.forEach(c=>{
+  let items=purchases.filter(e=>e.category===c.name);
+  let sum=items.reduce((s,e)=>s+e.amount,0);
+  html+=`<div class="category-card"><div class="category-line"><strong>${esc(c.name)}</strong><strong>${money(sum)}</strong></div>`;
+  html+=items.length?items.map(e=>`<div class="category-line"><span>${esc(e.description)} <span class="muted">(${esc(e.date)})</span></span><strong>${money(e.amount)}</strong></div>`).join(""):'<p class="muted">No purchases in this category.</p>';
+  html+="</div>";
+ });
+ $("personReport").innerHTML=html;
 }
-
-function populateSelects() {
-  const members = activeMembers();
-  const personSelect = document.getElementById("person");
-  const categoryPerson = document.getElementById("categoryPerson");
-  const oldPerson = personSelect.value;
-  const oldCategoryPerson = categoryPerson.value;
-
-  personSelect.innerHTML = members.map(member =>
-    `<option value="${member.id}">${escapeHTML(member.name)}</option>`
-  ).join("");
-
-  categoryPerson.innerHTML = members.map(member =>
-    `<option value="${member.id}">${escapeHTML(member.name)}</option>`
-  ).join("");
-
-  if (members.some(member => member.id === oldPerson))
-    personSelect.value = oldPerson;
-
-  if (members.some(member => member.id === oldCategoryPerson))
-    categoryPerson.value = oldCategoryPerson;
-
-  document.getElementById("category").innerHTML =
-    familyData.categories.map(category =>
-      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
-    ).join("");
+function render(){
+ renderSelects();renderDashboard();renderHistory();renderPeople();renderCategories();renderReport();
 }
-
-function renderDashboard() {
-  const total = familyData.expenses.reduce((sum,e) => sum + e.amount,0);
-  const individual = familyData.expenses
-    .filter(e => e.type === "individual")
-    .reduce((sum,e) => sum + e.amount,0);
-
-  document.getElementById("stats").innerHTML = `
-    <div class="stat"><p>Household Total</p><strong>${money(total)}</strong></div>
-    <div class="stat"><p>Individual Expenses</p><strong>${money(individual)}</strong></div>
-    <div class="stat"><p>Total Purchases</p><strong>${familyData.expenses.length}</strong></div>
-    <div class="stat"><p>Active Members</p><strong>${activeMembers().length}</strong></div>
-  `;
-
-  document.getElementById("memberCards").innerHTML =
-    activeMembers().map(member => {
-      const spent = familyData.expenses
-        .filter(e => e.memberId === member.id && e.type === "individual")
-        .reduce((sum,e) => sum + e.amount,0);
-
-      return `
-        <div class="stat person-card">
-          <p>${escapeHTML(member.name)}</p>
-          <strong>${money(spent)}</strong>
-          <p class="muted">Individual purchases</p>
-        </div>
-      `;
-    }).join("") || `<div class="empty">Add a family member in Settings.</div>`;
-
-  const recent = [...familyData.expenses]
-    .sort((a,b) => b.date.localeCompare(a.date))
-    .slice(0,6);
-
-  document.getElementById("recentExpenses").innerHTML =
-    recent.map(e => `
-      <tr>
-        <td>${escapeHTML(e.description)}</td>
-        <td>${escapeHTML(memberName(e.memberId))}</td>
-        <td>${escapeHTML(e.category)}</td>
-        <td>${money(e.amount)}</td>
-        <td>${escapeHTML(e.date)}</td>
-      </tr>
-    `).join("") || `<tr><td colspan="5" class="empty">No purchases yet.</td></tr>`;
+function renamePerson(id,name){
+ let m=member(id),v=name.trim();
+ if(!m||m.archived)return;
+ if(!v){alert("Enter a name.");renderPeople();return;}
+ m.name=v;save();render();
 }
-
-function renderHistory() {
-  const sorted = [...familyData.expenses]
-    .sort((a,b) => b.date.localeCompare(a.date));
-
-  document.getElementById("expenseHistory").innerHTML =
-    sorted.map(e => `
-      <tr>
-        <td>${escapeHTML(e.description)}</td>
-        <td>${escapeHTML(memberName(e.memberId))}</td>
-        <td>${escapeHTML(e.category)}</td>
-        <td>${escapeHTML(e.type)}</td>
-        <td>${money(e.amount)}</td>
-        <td>${escapeHTML(e.date)}</td>
-        <td>
-          <button class="danger small" onclick="deleteExpense('${e.id}')">
-            Delete
-          </button>
-        </td>
-      </tr>
-    `).join("") || `<tr><td colspan="7" class="empty">No expenses saved.</td></tr>`;
+function archivePerson(id){
+ let m=member(id);if(!m||m.archived)return;
+ if(!confirm(`Remove ${m.name} from the active family list? Old purchases will remain.`))return;
+ m.archived=true;save();render();
 }
-
-function renderMemberSettings() {
-  document.getElementById("memberSettings").innerHTML =
-    familyData.members.map(member => `
-      <div class="member-row">
-        <input
-          aria-label="Member name"
-          value="${escapeHTML(member.name)}"
-          maxlength="40"
-          ${member.archived ? "disabled" : ""}
-          onchange="renameMember('${member.id}',this.value)"
-        >
-        ${
-          member.archived
-          ? `<span class="muted">Archived</span>`
-          : `<button class="danger small" onclick="archiveMember('${member.id}')">Remove</button>`
-        }
-      </div>
-    `).join("");
+function renameCategory(id,name){
+ let c=data.categories.find(x=>x.id===id),v=name.trim();
+ if(!c)return;
+ if(!v){alert("Enter a category name.");renderCategories();return;}
+ if(data.categories.some(x=>x.id!==id&&x.name.toLowerCase()===v.toLowerCase())){alert("That category already exists.");renderCategories();return;}
+ let old=c.name;c.name=v;
+ data.expenses.forEach(e=>{if(e.category===old)e.category=v;});
+ save();render();
 }
-
-function renderCategoryBreakdown() {
-  const selected = document.getElementById("categoryPerson").value;
-  const purchases = familyData.expenses.filter(e => e.memberId === selected);
-
-  if (!selected) {
-    document.getElementById("categoryBreakdown").innerHTML =
-      `<p class="empty">Add a person to view their purchases.</p>`;
-    return;
-  }
-
-  const totals = familyData.categories.map(category => {
-    const items = purchases.filter(e => e.category === category);
-    return {
-      category,
-      items,
-      total:items.reduce((sum,e) => sum + e.amount,0)
-    };
-  });
-
-  document.getElementById("categoryBreakdown").innerHTML =
-    totals.map(group => `
-      <div class="card">
-        <div class="category-row">
-          <strong>${escapeHTML(group.category)}</strong>
-          <strong>${money(group.total)}</strong>
-        </div>
-        ${
-          group.items.length
-          ? group.items.map(e => `
-            <div class="category-row">
-              <span>${escapeHTML(e.description)}
-                <span class="muted"> · ${escapeHTML(e.date)}</span>
-              </span>
-              <span>${money(e.amount)}</span>
-            </div>
-          `).join("")
-          : `<p class="muted">No purchases in this category.</p>`
-        }
-      </div>
-    `).join("");
+function deleteCategory(id){
+ let c=data.categories.find(x=>x.id===id);if(!c)return;
+ if(data.expenses.some(e=>e.category===c.name)){alert("This category has purchases. Rename it or delete those purchases before removing the category.");return;}
+ if(!confirm(`Delete category ${c.name}?`))return;
+ data.categories=data.categories.filter(x=>x.id!==id);save();render();
 }
-
-function renderAll() {
-  populateSelects();
-  renderDashboard();
-  renderHistory();
-  renderMemberSettings();
-  renderCategoryBreakdown();
+function deleteExpense(id){
+ let e=data.expenses.find(x=>x.id===id);if(!e)return;
+ if(!confirm(`Delete ${e.description}?`))return;
+ data.expenses=data.expenses.filter(x=>x.id!==id);save();render();
 }
-
-function renameMember(id,newName) {
-  const member = getMember(id);
-  const cleanName = newName.trim();
-
-  if (!member || member.archived) return;
-
-  if (!cleanName) {
-    alert("Please enter a name.");
-    renderMemberSettings();
-    return;
-  }
-
-  member.name = cleanName;
-  saveData();
-  renderAll();
-}
-
-function archiveMember(id) {
-  const member = getMember(id);
-  if (!member || member.archived) return;
-
-  if (!confirm(
-    `Remove ${member.name} from the active family list? Their old purchases will remain in history.`
-  )) return;
-
-  member.archived = true;
-  saveData();
-  renderAll();
-}
-
-function deleteExpense(id) {
-  const expense = familyData.expenses.find(e => e.id === id);
-  if (!expense) return;
-
-  if (!confirm(`Delete "${expense.description}" from expense history?`))
-    return;
-
-  familyData.expenses = familyData.expenses.filter(e => e.id !== id);
-  saveData();
-  renderAll();
-}
-
-document.getElementById("expenseForm").addEventListener("submit",event => {
-  event.preventDefault();
-
-  const description = document.getElementById("description").value.trim();
-  const amount = Number(document.getElementById("amount").value);
-  const memberId = document.getElementById("person").value;
-  const category = document.getElementById("category").value;
-  const type = document.getElementById("type").value;
-  const date = document.getElementById("date").value;
-
-  if (!description || !Number.isFinite(amount) || amount <= 0 || !memberId) {
-    alert("Please complete all expense details.");
-    return;
-  }
-
-  familyData.expenses.push({
-    id:makeId(),
-    description,
-    amount,
-    memberId,
-    category,
-    type,
-    date
-  });
-
-  saveData();
-  event.target.reset();
-  document.getElementById("date").value = today();
-  renderAll();
-  alert("Expense added!");
+$("expenseForm").addEventListener("submit",ev=>{
+ ev.preventDefault();
+ let description=$("description").value.trim(),amount=Number($("amount").value),memberId=$("person").value;
+ if(!description||!Number.isFinite(amount)||amount<=0||!memberId){alert("Check the purchase details.");return;}
+ data.expenses.push({id:id(),description,amount,memberId,category:$("category").value,type:$("type").value,date:$("date").value});
+ save();ev.target.reset();$("date").value=today();render();alert("Purchase saved!");
 });
-
-document.getElementById("addMemberForm").addEventListener("submit",event => {
-  event.preventDefault();
-
-  const name = document.getElementById("newMember").value.trim();
-  if (!name) return;
-
-  familyData.members.push({
-    id:makeId(),
-    name,
-    archived:false
-  });
-
-  saveData();
-  event.target.reset();
-  renderAll();
+$("addPerson").addEventListener("submit",ev=>{
+ ev.preventDefault();let name=$("newPerson").value.trim();if(!name)return;
+ data.members.push({id:id(),name,archived:false});save();ev.target.reset();render();
 });
-
-document.getElementById("categoryPerson").addEventListener("change",renderCategoryBreakdown);
-
-document.getElementById("clearHistory").addEventListener("click",() => {
-  if (!familyData.expenses.length) {
-    alert("There is no expense history to clear.");
-    return;
-  }
-
-  if (!confirm("Are you sure? This will permanently delete ALL expense history saved in this browser.")) return;
-  if (!confirm("Final confirmation: clear every saved purchase?")) return;
-
-  familyData.expenses = [];
-  saveData();
-  renderAll();
-  alert("Expense history cleared. Your family members are still saved.");
+$("addCategory").addEventListener("submit",ev=>{
+ ev.preventDefault();let name=$("newCategory").value.trim();if(!name)return;
+ if(data.categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("That category already exists.");return;}
+ data.categories.push({id:id(),name});save();ev.target.reset();render();
 });
-
-document.getElementById("exportData").addEventListener("click",() => {
-  const file = new Blob(
-    [JSON.stringify(familyData,null,2)],
-    {type:"application/json"}
-  );
-
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "Family360-backup.json";
-  link.click();
-  URL.revokeObjectURL(url);
+$("reportPerson").addEventListener("change",renderReport);
+$("clearHistory").addEventListener("click",()=>{
+ if(!data.expenses.length){alert("History is already empty.");return;}
+ if(!confirm("Delete every saved purchase? This cannot be undone."))return;
+ if(!confirm("Final confirmation: clear all expense history?"))return;
+ data.expenses=[];save();render();alert("Expense history cleared.");
 });
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click",() => {
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-
-    document.querySelectorAll("main section").forEach(section =>
-      section.classList.add("hidden")
-    );
-
-    document.getElementById(button.dataset.tab).classList.remove("hidden");
-    renderAll();
-  });
+$("backup").addEventListener("click",()=>{
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Family360-backup.json";a.click();URL.revokeObjectURL(url);
 });
-
-document.getElementById("date").value = today();
-renderAll();
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(b.dataset.page).classList.remove("hidden");render();
+}));
+$("date").value=today();
+render();
 </script>
 </body>
 </html>
