@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,10 +17,6 @@
       padding: 25px;
       text-align: center;
     }
-    header h1 {
-      margin: 0;
-      font-size: 32px;
-    }
     main {
       max-width: 1000px;
       margin: 30px auto;
@@ -32,20 +27,43 @@
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 18px;
     }
-    .card {
+    .card, .panel {
       background: white;
-      padding: 25px;
+      padding: 22px;
       border-radius: 14px;
       box-shadow: 0 3px 12px #0000000d;
-    }
-    .card h2 {
-      font-size: 16px;
-      color: #64748b;
+      margin-bottom: 20px;
     }
     .amount {
       font-size: 27px;
       font-weight: bold;
       color: #285cba;
+    }
+    input, select, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #285cba;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #19458f;
+    }
+    .expense {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .muted {
+      color: #64748b;
     }
   </style>
 </head>
@@ -58,30 +76,115 @@
 
 <main>
   <h2>Family Dashboard</h2>
-  <p>Welcome to your family management application.</p>
+  <p class="muted">Track household and individual expenses.</p>
 
   <div class="dashboard">
     <div class="card">
       <h2>Household Expenses</h2>
-      <div class="amount">$0.00</div>
+      <div class="amount" id="householdTotal">$0.00</div>
     </div>
-
     <div class="card">
       <h2>Individual Expenses</h2>
-      <div class="amount">$0.00</div>
+      <div class="amount" id="individualTotal">$0.00</div>
     </div>
-
     <div class="card">
-      <h2>Monthly Budget</h2>
-      <div class="amount">$0.00</div>
+      <h2>Total Expenses</h2>
+      <div class="amount" id="totalExpenses">$0.00</div>
     </div>
-
     <div class="card">
-      <h2>Household Requirements</h2>
-      <div class="amount">0</div>
+      <h2>Number of Expenses</h2>
+      <div class="amount" id="expenseCount">0</div>
     </div>
   </div>
+
+  <section class="panel">
+    <h2>Add an Expense</h2>
+    <form id="expenseForm">
+      <label for="description">Expense name</label>
+      <input id="description" type="text" placeholder="Example: Groceries" required>
+
+      <label for="amount">Amount ($)</label>
+      <input id="amount" type="number" min="0.01" step="0.01" placeholder="Example: 45.50" required>
+
+      <label for="person">Family member</label>
+      <select id="person" required>
+        <option value="">Choose a member</option>
+        <option>Family Member 1</option>
+        <option>Family Member 2</option>
+        <option>Family Member 3</option>
+        <option>Family Member 4</option>
+      </select>
+
+      <label for="type">Expense type</label>
+      <select id="type" required>
+        <option value="household">Household</option>
+        <option value="individual">Individual</option>
+      </select>
+
+      <button type="submit">Add Expense</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Recent Expenses</h2>
+    <div id="expenseList" class="muted">No expenses added yet.</div>
+  </section>
 </main>
+
+<script>
+  const expenses = [];
+
+  const form = document.getElementById("expenseForm");
+  const list = document.getElementById("expenseList");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const description = document.getElementById("description").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+    const person = document.getElementById("person").value;
+    const type = document.getElementById("type").value;
+
+    if (!description || !Number.isFinite(amount) || amount <= 0 || !person) {
+      alert("Please enter valid expense details.");
+      return;
+    }
+
+    expenses.push({ description, amount, person, type });
+    updateDashboard();
+    form.reset();
+  });
+
+  function updateDashboard() {
+    let household = 0;
+    let individual = 0;
+
+    list.innerHTML = "";
+
+    expenses.forEach(function(expense) {
+      if (expense.type === "household") {
+        household += expense.amount;
+      } else {
+        individual += expense.amount;
+      }
+
+      const item = document.createElement("div");
+      item.className = "expense";
+      item.textContent =
+        expense.description + " — $" + expense.amount.toFixed(2) +
+        " — " + expense.person + " — " + expense.type;
+      list.appendChild(item);
+    });
+
+    document.getElementById("householdTotal").textContent =
+      "$" + household.toFixed(2);
+    document.getElementById("individualTotal").textContent =
+      "$" + individual.toFixed(2);
+    document.getElementById("totalExpenses").textContent =
+      "$" + (household + individual).toFixed(2);
+    document.getElementById("expenseCount").textContent = expenses.length;
+  }
+</script>
 
 </body>
 </html>
