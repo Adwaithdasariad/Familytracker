@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family360 | Family Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      margin: 0;
+      color: #18243a;
+    }
+    header {
+      background: #14243d;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+    .card h2 {
+      font-size: 16px;
+      color: #64748b;
+    }
+    .amount {
+      font-size: 27px;
+      font-weight: bold;
+      color: #285cba;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Family360</h1>
+  <p>Your Complete Family Management Center</p>
+</header>
+
+<main>
+  <h2>Family Dashboard</h2>
+  <p>Welcome to your family management application.</p>
+
+  <div class="dashboard">
+    <div class="card">
+      <h2>Household Expenses</h2>
+      <div class="amount">$0.00</div>
+    </div>
+
+    <div class="card">
+      <h2>Individual Expenses</h2>
+      <div class="amount">$0.00</div>
+    </div>
+
+    <div class="card">
+      <h2>Monthly Budget</h2>
+      <div class="amount">$0.00</div>
+    </div>
+
+    <div class="card">
+      <h2>Household Requirements</h2>
+      <div class="amount">0</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
