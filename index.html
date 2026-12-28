@@ -1,32 +1,47 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Family360 | Family Management</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background: #f2f5f9;
       margin: 0;
       color: #18243a;
     }
+
     header {
       background: #14243d;
       color: white;
       padding: 25px;
       text-align: center;
     }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
     main {
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 20px;
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 18px;
     }
-    .dashboard {
+
+    .dashboard, .members {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
     }
+
     .card, .panel {
       background: white;
       padding: 22px;
@@ -34,20 +49,27 @@
       box-shadow: 0 3px 12px #0000000d;
       margin-bottom: 20px;
     }
+
+    .card h3 {
+      color: #64748b;
+      font-size: 15px;
+    }
+
     .amount {
-      font-size: 27px;
+      font-size: 25px;
       font-weight: bold;
       color: #285cba;
     }
+
     input, select, button {
-      box-sizing: border-box;
       width: 100%;
       padding: 12px;
       margin: 7px 0 14px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
     }
+
     button {
       background: #285cba;
       color: white;
@@ -55,18 +77,49 @@
       cursor: pointer;
       font-weight: bold;
     }
+
     button:hover {
       background: #19458f;
     }
+
     .expense {
-      padding: 12px;
+      padding: 13px 0;
       border-bottom: 1px solid #e2e8f0;
+      overflow-wrap: anywhere;
     }
+
     .muted {
       color: #64748b;
+      font-size: 13px;
+    }
+
+    .member-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    .member-card h3 {
+      margin-top: 0;
+      color: #14243d;
+    }
+
+    .small-title {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .member-number {
+      color: #285cba;
+      font-size: 23px;
+      font-weight: bold;
+      margin-bottom: 14px;
     }
   </style>
 </head>
+
 <body>
 
 <header>
@@ -75,115 +128,357 @@
 </header>
 
 <main>
+
   <h2>Family Dashboard</h2>
-  <p class="muted">Track household and individual expenses.</p>
+  <p class="muted">Your household and individual expense center.</p>
 
   <div class="dashboard">
+
     <div class="card">
-      <h2>Household Expenses</h2>
+      <h3>Household Expenses</h3>
       <div class="amount" id="householdTotal">$0.00</div>
     </div>
+
     <div class="card">
-      <h2>Individual Expenses</h2>
+      <h3>Individual Expenses</h3>
       <div class="amount" id="individualTotal">$0.00</div>
     </div>
+
     <div class="card">
-      <h2>Total Expenses</h2>
+      <h3>Total Expenses</h3>
       <div class="amount" id="totalExpenses">$0.00</div>
     </div>
+
     <div class="card">
-      <h2>Number of Expenses</h2>
+      <h3>Number of Expenses</h3>
       <div class="amount" id="expenseCount">0</div>
     </div>
+
   </div>
 
   <section class="panel">
+    <h2>Family Member Settings</h2>
+    <p class="muted">Change the names of your four family members.</p>
+
+    <form id="nameForm">
+      <label for="name0">Family Member 1</label>
+      <input id="name0" maxlength="40" required>
+
+      <label for="name1">Family Member 2</label>
+      <input id="name1" maxlength="40" required>
+
+      <label for="name2">Family Member 3</label>
+      <input id="name2" maxlength="40" required>
+
+      <label for="name3">Family Member 4</label>
+      <input id="name3" maxlength="40" required>
+
+      <button type="submit">Save Family Names</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Individual Family Spending</h2>
+    <p class="muted">
+      Monthly averages are calculated from the first recorded expense
+      month through the current month, including months with no expenses.
+    </p>
+
+    <div class="members" id="memberCards"></div>
+  </section>
+
+  <section class="panel">
     <h2>Add an Expense</h2>
+
     <form id="expenseForm">
-      <label for="description">Expense name</label>
-      <input id="description" type="text" placeholder="Example: Groceries" required>
+
+      <label for="description">Expense Name</label>
+      <input id="description" type="text"
+        placeholder="Example: Groceries" required maxlength="100">
 
       <label for="amount">Amount ($)</label>
-      <input id="amount" type="number" min="0.01" step="0.01" placeholder="Example: 45.50" required>
+      <input id="amount" type="number"
+        min="0.01" step="0.01" placeholder="Example: 45.50" required>
 
-      <label for="person">Family member</label>
-      <select id="person" required>
-        <option value="">Choose a member</option>
-        <option>Family Member 1</option>
-        <option>Family Member 2</option>
-        <option>Family Member 3</option>
-        <option>Family Member 4</option>
-      </select>
+      <label for="person">Family Member</label>
+      <select id="person" required></select>
 
-      <label for="type">Expense type</label>
-      <select id="type" required>
+      <label for="type">Expense Type</label>
+      <select id="type">
         <option value="household">Household</option>
         <option value="individual">Individual</option>
       </select>
 
+      <label for="expenseDate">Expense Date</label>
+      <input id="expenseDate" type="date" required>
+
       <button type="submit">Add Expense</button>
+
     </form>
   </section>
 
   <section class="panel">
-    <h2>Recent Expenses</h2>
-    <div id="expenseList" class="muted">No expenses added yet.</div>
+    <h2>Saved Expense History</h2>
+    <p class="muted">Your expenses are saved in this browser.</p>
+    <div id="expenseList"></div>
   </section>
+
 </main>
 
 <script>
-  const expenses = [];
+  const STORAGE_KEY = "family360_data_v2";
 
-  const form = document.getElementById("expenseForm");
-  const list = document.getElementById("expenseList");
+  const defaultData = {
+    names: ["Person 1", "Person 2", "Person 3", "Person 4"],
+    expenses: []
+  };
 
-  form.addEventListener("submit", function(event) {
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (!saved) return structuredClone(defaultData);
+
+      const data = JSON.parse(saved);
+
+      if (!Array.isArray(data.names) ||
+          data.names.length !== 4 ||
+          !Array.isArray(data.expenses)) {
+        return structuredClone(defaultData);
+      }
+
+      return data;
+    } catch (error) {
+      return structuredClone(defaultData);
+    }
+  }
+
+  let familyData = loadData();
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(familyData));
+    } catch (error) {
+      alert("Your browser could not save the data. Check its storage settings.");
+    }
+  }
+
+  function money(value) {
+    return "$" + value.toFixed(2);
+  }
+
+  function currentMonthKey() {
+    const today = new Date();
+    return today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0");
+  }
+
+  function monthDifference(start, end) {
+    const a = start.split("-").map(Number);
+    const b = end.split("-").map(Number);
+    return (b[0] - a[0]) * 12 + b[1] - a[1] + 1;
+  }
+
+  function populateNames() {
+    familyData.names.forEach((name, index) => {
+      document.getElementById("name" + index).value = name;
+    });
+
+    const select = document.getElementById("person");
+    select.replaceChildren();
+
+    familyData.names.forEach((name, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = name;
+      select.appendChild(option);
+    });
+  }
+
+  document.getElementById("nameForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const description = document.getElementById("description").value.trim();
-    const amount = Number(document.getElementById("amount").value);
-    const person = document.getElementById("person").value;
-    const type = document.getElementById("type").value;
+    const newNames = [0, 1, 2, 3].map(index =>
+      document.getElementById("name" + index).value.trim()
+    );
 
-    if (!description || !Number.isFinite(amount) || amount <= 0 || !person) {
+    if (newNames.some(name => !name)) {
+      alert("Please enter all four family member names.");
+      return;
+    }
+
+    familyData.names = newNames;
+    saveData();
+    populateNames();
+    updateDashboard();
+
+    alert("Family member names saved!");
+  });
+
+  document.getElementById("expenseDate").value =
+    new Date().toISOString().slice(0, 10);
+
+  document.getElementById("expenseForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const description =
+      document.getElementById("description").value.trim();
+
+    const amount =
+      Number(document.getElementById("amount").value);
+
+    const person =
+      Number(document.getElementById("person").value);
+
+    const type =
+      document.getElementById("type").value;
+
+    const date =
+      document.getElementById("expenseDate").value;
+
+    if (!description || !Number.isFinite(amount) ||
+        amount <= 0 || person < 0 || person > 3 ||
+        !Number.isInteger(person) || !date ||
+        !["household", "individual"].includes(type)) {
       alert("Please enter valid expense details.");
       return;
     }
 
-    expenses.push({ description, amount, person, type });
+    familyData.expenses.push({
+      id: Date.now().toString() + Math.random().toString(16).slice(2),
+      description,
+      amount,
+      person,
+      type,
+      date
+    });
+
+    saveData();
     updateDashboard();
-    form.reset();
+
+    this.reset();
+    document.getElementById("expenseDate").value =
+      new Date().toISOString().slice(0, 10);
   });
 
   function updateDashboard() {
     let household = 0;
     let individual = 0;
 
-    list.innerHTML = "";
-
-    expenses.forEach(function(expense) {
+    familyData.expenses.forEach(expense => {
       if (expense.type === "household") {
         household += expense.amount;
       } else {
         individual += expense.amount;
       }
-
-      const item = document.createElement("div");
-      item.className = "expense";
-      item.textContent =
-        expense.description + " — $" + expense.amount.toFixed(2) +
-        " — " + expense.person + " — " + expense.type;
-      list.appendChild(item);
     });
 
     document.getElementById("householdTotal").textContent =
-      "$" + household.toFixed(2);
+      money(household);
+
     document.getElementById("individualTotal").textContent =
-      "$" + individual.toFixed(2);
+      money(individual);
+
     document.getElementById("totalExpenses").textContent =
-      "$" + (household + individual).toFixed(2);
-    document.getElementById("expenseCount").textContent = expenses.length;
+      money(household + individual);
+
+    document.getElementById("expenseCount").textContent =
+      familyData.expenses.length;
+
+    renderMemberCards();
+    renderExpenseHistory();
   }
+
+  function renderMemberCards() {
+    const container = document.getElementById("memberCards");
+    container.replaceChildren();
+
+    const dates = familyData.expenses.map(expense => expense.date.slice(0, 7));
+    const firstMonth = dates.sort()[0] || currentMonthKey();
+
+    const monthsTracked = monthDifference(firstMonth, currentMonthKey());
+
+    familyData.names.forEach((name, index) => {
+      const memberExpenses = familyData.expenses.filter(
+        expense => expense.person === index &&
+                   expense.type === "individual"
+      );
+
+      const total = memberExpenses.reduce(
+        (sum, expense) => sum + expense.amount, 0
+      );
+
+      const average = total / monthsTracked;
+
+      const card = document.createElement("div");
+      card.className = "member-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+
+      const totalLabel = document.createElement("div");
+      totalLabel.className = "small-title";
+      totalLabel.textContent = "Total Individual Spending";
+
+      const totalValue = document.createElement("div");
+      totalValue.className = "member-number";
+      totalValue.textContent = money(total);
+
+      const averageLabel = document.createElement("div");
+      averageLabel.className = "small-title";
+      averageLabel.textContent = "Average Monthly Individual Spending";
+
+      const averageValue = document.createElement("div");
+      averageValue.className = "member-number";
+      averageValue.textContent = money(average);
+
+      const count = document.createElement("div");
+      count.className = "muted";
+      count.textContent = memberExpenses.length + " individual expenses";
+
+      card.append(
+        heading, totalLabel, totalValue,
+        averageLabel, averageValue, count
+      );
+
+      container.appendChild(card);
+    });
+  }
+
+  function renderExpenseHistory() {
+    const list = document.getElementById("expenseList");
+    list.replaceChildren();
+
+    if (familyData.expenses.length === 0) {
+      list.textContent = "No saved expenses yet.";
+      return;
+    }
+
+    const sorted = [...familyData.expenses].sort(
+      (a, b) => b.date.localeCompare(a.date)
+    );
+
+    sorted.forEach(expense => {
+      const item = document.createElement("div");
+      item.className = "expense";
+
+      const name = document.createElement("strong");
+      name.textContent = expense.description;
+
+      const details = document.createElement("div");
+      details.className = "muted";
+      details.textContent =
+        money(expense.amount) + " | " +
+        familyData.names[expense.person] + " | " +
+        expense.type + " | " + expense.date;
+
+      item.append(name, details);
+      list.appendChild(item);
+    });
+  }
+
+  populateNames();
+  updateDashboard();
 </script>
 
 </body>
