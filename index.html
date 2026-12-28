@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,6 +104,35 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  </div>
 </section>
 
+<div class="card">
+  <h3>Monthly Family Reports</h3>
+  <p class="muted">
+    Select a month to see everyone's purchases and download the report.
+  </p>
+
+  <div class="field">
+    <label for="exportMonth">Choose month</label>
+    <input type="month" id="exportMonth">
+  </div>
+
+  <br>
+
+  <div class="grid">
+    <button onclick="exportMonthlyCSV()">
+      Download Excel / CSV
+    </button>
+
+    <button onclick="exportMonthlyPDF()">
+      Print / Save PDF
+    </button>
+
+    <button onclick="exportMonthlyJSON()">
+      Download JSON
+    </button>
+  </div>
+
+  <div id="monthlyReportPreview"></div>
+</div>
 <section id="reports" class="hidden">
  <h2>Individual Spending Reports</h2>
  <div class="card">
@@ -247,7 +277,509 @@ function renderReport(){
  });
  $("personReport").innerHTML=html;
 }
-function render(){
+
+function getMonthlyReportData() {
+  const month = $("exportMonth").value;
+
+  const purchases = data.expenses
+    .filter(e => !month || e.date.startsWith(month))
+    .sort((a,b) => a.date.localeCompare(b.date));
+
+  const people = data.members.map(person => {
+    const items = purchases.filter(
+      e => e.memberId === person.id
+    );
+
+    const total = items.reduce(
+      (sum,e) => sum + Number(e.amount), 0
+    );
+
+    const categories = data.categories.map(category => {
+      const categoryItems = items.filter(
+        e => e.category === category.name
+      );
+
+      return {
+        category: category.name,
+        purchases: categoryItems,
+        total: categoryItems.reduce(
+          (sum,e) => sum + Number(e.amount), 0
+        )
+      };
+    }).filter(c => c.purchases.length > 0);
+
+    return {
+      name: person.name,
+      archived: person.archived,
+      purchases: items,
+      categories,
+      total
+    };
+  });
+
+  return {
+    month: month || "All months",
+    people,
+    total: purchases.reduce(
+      (sum,e) => sum + Number(e.amount), 0
+    ),
+    purchaseCount: purchases.length
+  };
+}
+
+function renderMonthlyReport() {
+  const report = getMonthlyReportData();
+
+  let html = `
+    <h3>Report: ${esc(report.month)}</h3>
+    <div class="grid">
+      <div class="stat">
+        <p>Family Spending</p>
+        <strong>${money(report.total)}</strong>
+      </div>
+      <div class="stat">
+        <p>Total Purchases</p>
+        <strong>${report.purchaseCount}</strong>
+      </div>
+    </div>
+  `;
+
+  report.people.forEach(person => {
+    html += `
+      <div class="category-card">
+        <h3>${esc(person.name)}
+          ${person.archived ? "(Archived)" : ""}
+        </h3>
+        <strong>${money(person.total)}</strong>
+    `;
+
+    if (!person.purchases.length) {
+      html += `<p class="muted">No purchases this month.</p>`;
+    }
+
+    person.categories.forEach(category => {
+      html += `
+        <div class="category-line">
+          <strong>${esc(category.category)}</strong>
+          <strong>${money(category.total)}</strong>
+        </div>
+      `;
+
+      category.purchases.forEach(item => {
+        html += `
+          <div class="category-line">
+            <span>
+              ${esc(item.description)}
+              <span class="muted">(${esc(item.date)})</span>
+            </span>
+            <span>${money(item.amount)}</span>
+          </div>
+        `;
+      });
+    });
+
+    html += `</div>`;
+  });
+
+  $("monthlyReportPreview").innerHTML = html;
+}
+
+function csvCell(value) {
+  return '"' + String(value ?? "").replace(/"/g,'""') + '"';
+}
+
+function downloadReport(filename, content, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function exportMonthlyCSV() {
+  const report = getMonthlyReportData();
+
+  const rows = [[
+    "Month",
+    "Person",
+    "Purchase",
+    "Category",
+    "Expense Type",
+    "Date",
+    "Amount"
+  ]];
+
+  report.people.forEach(person => {
+    person.purchases.forEach(item => {
+      rows.push([
+        report.month,
+        person.name,
+        item.description,
+        item.category,
+        item.type,
+        item.date,
+        Number(item.amount).toFixed(2)
+      ]);
+    });
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(csvCell).join(",")
+  ).join("\r\n");
+
+  downloadReport(
+    "Family360-Monthly-Report.csv",
+    csv,
+    "text/csv;charset=utf-8"
+  );
+}
+
+function exportMonthlyJSON() {
+  const report = getMonthlyReportData();
+
+  downloadReport(
+    "Family360-Monthly-Report.json",
+    JSON.stringify(report,null,2),
+    "application/json"
+  );
+}
+
+function exportMonthlyPDF() {
+  const report = getMonthlyReportData();
+
+  let content = `
+    <html>
+    <head>
+      <title>Family360 Monthly Report</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 25px;
+          color: #192640;
+        }
+        h1 { color: #315bea; }
+        h2 { border-bottom: 1px solid #ddd; padding-bottom: 7px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 9px; text-align: left; }
+        .total { font-size: 20px; font-weight: bold; }
+        @media print {
+          button { display: none; }
+        }
+      </style>
+    </head>
+    <body>
+      <h1>Family360</h1>
+      <h2>Monthly Family Expense Report: ${esc(report.month)}</h2>
+      <p class="total">Family Total: ${money(report.total)}</p>
+      <p>Total Purchases: ${report.purchaseCount}</p>
+  `;
+
+  report.people.forEach(person => {
+    content += `
+      <h2>${esc(person.name)} ${person.archived ? "(Archived)" : ""}</h2>
+      <p><strong>Person Total: ${money(person.total)}</strong></p>
+      <table>
+        <tr>
+          <th>Purchase</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Amount</th>
+        </tr>
+    `;
+
+    person.purchases.forEach(item => {
+      content += `
+        <tr>
+          <td>${esc(item.description)}</td>
+          <td>${esc(item.category)}</td>
+          <td>${esc(item.type)}</td>
+          <td>${esc(item.date)}</td>
+          <td>${money(item.amount)}</td>
+        </tr>
+      `;
+    });
+
+    if (!person.purchases.length) {
+      content += `<tr><td colspan="5">No purchases this month.</td></tr>`;
+    }
+
+    content += `</table>`;
+  });
+
+  content += `
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </body>
+    </html>
+  `;
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups to create your PDF report.");
+    return;
+  }
+
+  printWindow.document.open();
+  printWindow.document.write(content);
+  printWindow.document.close();
+}
+
+function getMonthlyReportData() {
+  const month = $("exportMonth").value;
+
+  const purchases = data.expenses
+    .filter(e => !month || e.date.startsWith(month))
+    .sort((a,b) => a.date.localeCompare(b.date));
+
+  const people = data.members.map(person => {
+    const items = purchases.filter(
+      e => e.memberId === person.id
+    );
+
+    const total = items.reduce(
+      (sum,e) => sum + Number(e.amount), 0
+    );
+
+    const categories = data.categories.map(category => {
+      const categoryItems = items.filter(
+        e => e.category === category.name
+      );
+
+      return {
+        category: category.name,
+        purchases: categoryItems,
+        total: categoryItems.reduce(
+          (sum,e) => sum + Number(e.amount), 0
+        )
+      };
+    }).filter(c => c.purchases.length > 0);
+
+    return {
+      name: person.name,
+      archived: person.archived,
+      purchases: items,
+      categories,
+      total
+    };
+  });
+
+  return {
+    month: month || "All months",
+    people,
+    total: purchases.reduce(
+      (sum,e) => sum + Number(e.amount), 0
+    ),
+    purchaseCount: purchases.length
+  };
+}
+
+function renderMonthlyReport() {
+  const report = getMonthlyReportData();
+
+  let html = `
+    <h3>Report: ${esc(report.month)}</h3>
+    <div class="grid">
+      <div class="stat">
+        <p>Family Spending</p>
+        <strong>${money(report.total)}</strong>
+      </div>
+      <div class="stat">
+        <p>Total Purchases</p>
+        <strong>${report.purchaseCount}</strong>
+      </div>
+    </div>
+  `;
+
+  report.people.forEach(person => {
+    html += `
+      <div class="category-card">
+        <h3>${esc(person.name)}
+          ${person.archived ? "(Archived)" : ""}
+        </h3>
+        <strong>${money(person.total)}</strong>
+    `;
+
+    if (!person.purchases.length) {
+      html += `<p class="muted">No purchases this month.</p>`;
+    }
+
+    person.categories.forEach(category => {
+      html += `
+        <div class="category-line">
+          <strong>${esc(category.category)}</strong>
+          <strong>${money(category.total)}</strong>
+        </div>
+      `;
+
+      category.purchases.forEach(item => {
+        html += `
+          <div class="category-line">
+            <span>
+              ${esc(item.description)}
+              <span class="muted">(${esc(item.date)})</span>
+            </span>
+            <span>${money(item.amount)}</span>
+          </div>
+        `;
+      });
+    });
+
+    html += `</div>`;
+  });
+
+  $("monthlyReportPreview").innerHTML = html;
+}
+
+function csvCell(value) {
+  return '"' + String(value ?? "").replace(/"/g,'""') + '"';
+}
+
+function downloadReport(filename, content, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function exportMonthlyCSV() {
+  const report = getMonthlyReportData();
+
+  const rows = [[
+    "Month",
+    "Person",
+    "Purchase",
+    "Category",
+    "Expense Type",
+    "Date",
+    "Amount"
+  ]];
+
+  report.people.forEach(person => {
+    person.purchases.forEach(item => {
+      rows.push([
+        report.month,
+        person.name,
+        item.description,
+        item.category,
+        item.type,
+        item.date,
+        Number(item.amount).toFixed(2)
+      ]);
+    });
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(csvCell).join(",")
+  ).join("\r\n");
+
+  downloadReport(
+    "Family360-Monthly-Report.csv",
+    csv,
+    "text/csv;charset=utf-8"
+  );
+}
+
+function exportMonthlyJSON() {
+  const report = getMonthlyReportData();
+
+  downloadReport(
+    "Family360-Monthly-Report.json",
+    JSON.stringify(report,null,2),
+    "application/json"
+  );
+}
+
+function exportMonthlyPDF() {
+  const report = getMonthlyReportData();
+
+  let content = `
+    <html>
+    <head>
+      <title>Family360 Monthly Report</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 25px;
+          color: #192640;
+        }
+        h1 { color: #315bea; }
+        h2 { border-bottom: 1px solid #ddd; padding-bottom: 7px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 9px; text-align: left; }
+        .total { font-size: 20px; font-weight: bold; }
+        @media print {
+          button { display: none; }
+        }
+      </style>
+    </head>
+    <body>
+      <h1>Family360</h1>
+      <h2>Monthly Family Expense Report: ${esc(report.month)}</h2>
+      <p class="total">Family Total: ${money(report.total)}</p>
+      <p>Total Purchases: ${report.purchaseCount}</p>
+  `;
+
+  report.people.forEach(person => {
+    content += `
+      <h2>${esc(person.name)} ${person.archived ? "(Archived)" : ""}</h2>
+      <p><strong>Person Total: ${money(person.total)}</strong></p>
+      <table>
+        <tr>
+          <th>Purchase</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Amount</th>
+        </tr>
+    `;
+
+    person.purchases.forEach(item => {
+      content += `
+        <tr>
+          <td>${esc(item.description)}</td>
+          <td>${esc(item.category)}</td>
+          <td>${esc(item.type)}</td>
+          <td>${esc(item.date)}</td>
+          <td>${money(item.amount)}</td>
+        </tr>
+      `;
+    });
+
+    if (!person.purchases.length) {
+      content += `<tr><td colspan="5">No purchases this month.</td></tr>`;
+    }
+
+    content += `</table>`;
+  });
+
+  content += `
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </body>
+    </html>
+  `;
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups to create your PDF report.");
+    return;
+  }
+
+  printWindow.document.open();
+  printWindow.document.write(content);
+  printWindow.document.close();
+}
+ function render(){
  renderSelects();renderDashboard();renderHistory();renderPeople();renderCategories();renderReport();
 }
 function renamePerson(id,name){
