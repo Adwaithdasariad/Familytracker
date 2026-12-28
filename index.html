@@ -13,8 +13,33 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:linear-gradient(135deg,#f2f5fc,#edf0ff);
- color:var(--dark);font-family:Arial,sans-serif
+ margin:0;
+ background:
+  radial-gradient(circle at 15% 20%,rgba(40,160,100,.12),transparent 25%),
+  radial-gradient(circle at 85% 75%,rgba(40,160,100,.12),transparent 25%),
+  repeating-linear-gradient(45deg,#f0f8f1,#f0f8f1 12px,#e7f3e9 12px,#e7f3e9 24px);
+ color:var(--dark);
+ font-family:Arial,sans-serif;
+ position:relative;
+}
+
+body::before{
+ content:"$     €     ¥     £     $     €     ¥     £";
+ position:fixed;
+ inset:-20%;
+ pointer-events:none;
+ z-index:0;
+ color:rgba(20,120,65,.09);
+ font-size:65px;
+ font-weight:bold;
+ line-height:2.5;
+ word-spacing:35px;
+ transform:rotate(-18deg);
+}
+
+header,main,footer{
+ position:relative;
+ z-index:1;
 }
 header{
  background:linear-gradient(110deg,#192640,#315bea,#7952d6);
@@ -309,6 +334,27 @@ const $=id=>document.getElementById(id);
 const active=()=>data.members.filter(m=>!m.archived);
 const member=id=>data.members.find(m=>m.id===id);
 const personName=id=>member(id)?.name||"Former Member";
+ const MEMBER_COLORS=[
+ "#2563eb",
+ "#e05252",
+ "#119b72",
+ "#9b59b6",
+ "#e58b24",
+ "#d34b91",
+ "#168caa",
+ "#65752c"
+];
+
+function memberColor(memberId){
+ const index=data.members.findIndex(m=>m.id===memberId);
+ return MEMBER_COLORS[(index<0?0:index)%MEMBER_COLORS.length];
+}
+
+function personLabel(memberId){
+ return `<strong style="color:${memberColor(memberId)}">
+  ${esc(personName(memberId))}
+ </strong>`;
+}
 const money=n=>"$"+Number(n||0).toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
@@ -332,22 +378,29 @@ function renderDashboard(){
  <div class="stat"><p>Active Members</p><strong>${active().length}</strong></div>`;
  $("memberCards").innerHTML=active().map(m=>{
   let n=data.expenses.filter(e=>e.memberId===m.id&&e.type==="individual").reduce((s,e)=>s+e.amount,0);
-  return `<div class="stat person"><p>${esc(m.name)}</p><strong>${money(n)}</strong><p class="muted">Individual purchases</p></div>`;
- }).join("")||'<p class="empty">Add a person to begin.</p>';
+return `<div class="stat person">
+ <p style="color:${memberColor(m.id)};font-weight:bold">${esc(m.name)}</p>
+ <strong>${money(n)}</strong>
+ <p class="muted">Individual purchases</p>
+</div>`; }).join("")||'<p class="empty">Add a person to begin.</p>';
  let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
- $("recent").innerHTML=list.map(e=>`<tr><td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No purchases yet.</td></tr>';
+ $("recent").innerHTML=list.map(e=>`<tr><td>${esc(e.description)}</td><td>${personLabel(e.memberId)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No purchases yet.</td></tr>';
 }
 
 function renderHistory(){
  let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
  $("history").innerHTML=list.map(e=>`<tr>
- <td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${esc(e.type)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td>
+ <td>${esc(e.description)}</td><td>${personLabel(e.memberId)}</td><td>${esc(e.category)}</td><td>${esc(e.type)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td>
  <td><button class="danger small" onclick="deleteExpense('${e.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No expense history.</td></tr>';
 }
 
 function renderPeople(){
  $("peopleList").innerHTML=data.members.map(m=>`<div class="member-row">
- <input aria-label="Member name" maxlength="40" value="${esc(m.name)}" ${m.archived?"disabled":""} onchange="renamePerson('${m.id}',this.value)">
+ <input aria-label="Member name" maxlength="40"
+ style="color:${memberColor(m.id)};font-weight:bold"
+ value="${esc(m.name)}"
+ ${m.archived?"disabled":""}
+ onchange="renamePerson('${m.id}',this.value)">
  ${m.archived?'<span class="muted">Archived</span>':`<button class="danger small" onclick="archivePerson('${m.id}')">Remove</button>`}
  </div>`).join("");
 }
@@ -535,7 +588,9 @@ function renderMonthlyReport(){
  report.people.forEach(person=>{
   html+=`
    <div class="category-card report-person">
-    <h3>${esc(person.name)} ${person.archived?"(Archived)":""}</h3>
+    <h3 style="color:${memberColor(person.id)}">
+ ${esc(person.name)} ${person.archived?"(Archived)":""}
+</h3>
     <div class="grid">
      <div><p class="muted">Total spending</p><strong>${money(person.total)}</strong></div>
      <div><p class="muted">Monthly average</p><strong>${money(person.monthlyAverage)}</strong></div>
