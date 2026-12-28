@@ -6,29 +6,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family360</title>
 <style>
-:root{--blue:#315bea;--dark:#192640;--bg:#f3f5fa;--line:#e3e7ef;--muted:#718096;--red:#d94343}
+:root{
+ --blue:#315bea;--dark:#192640;--bg:#f2f5fc;
+ --line:#e3e7ef;--muted:#718096;--red:#d94343;
+ --purple:#7952d6;--teal:#13a89e;--orange:#ef9842;--pink:#d85c9d;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
-header{background:var(--dark);color:white;padding:22px}
-.header{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
+body{
+ margin:0;background:linear-gradient(135deg,#f2f5fc,#edf0ff);
+ color:var(--dark);font-family:Arial,sans-serif
+}
+header{
+ background:linear-gradient(110deg,#192640,#315bea,#7952d6);
+ color:white;padding:22px
+}
+.header{
+ max-width:1100px;margin:auto;display:flex;
+ justify-content:space-between;align-items:center
+}
+header h1{margin:0}
+header p{margin:5px 0 0;color:#e0e7ff;font-size:13px}
 main{max-width:1100px;margin:25px auto;padding:0 16px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-button{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button{
+ border:0;border-radius:9px;padding:11px 15px;
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ color:white;font-weight:bold;cursor:pointer;
+ transition:transform .15s,opacity .15s
+}
+button:hover{opacity:.9;transform:translateY(-1px)}
 button.secondary{background:#e8edfa;color:var(--dark)}
 button.danger{background:var(--red)}
 button.small{padding:7px 10px;font-size:12px}
 nav button{background:white;color:var(--dark);border:1px solid var(--line)}
-nav button.active{background:var(--blue);color:white}
-.card,.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:16px}
+nav button.active{background:linear-gradient(110deg,var(--blue),var(--purple));color:white}
+.card,.stat{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:18px;margin-bottom:16px;
+ box-shadow:0 4px 14px rgba(30,50,90,.045)
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.stat p{color:var(--muted);margin:0 0 9px}.stat strong{font-size:24px}
-.person{border-top:4px solid var(--blue)}
+.stat p{color:var(--muted);margin:0 0 9px}
+.stat strong{font-size:24px}
+#stats .stat:nth-child(1){border-top:5px solid var(--blue)}
+#stats .stat:nth-child(2){border-top:5px solid var(--teal)}
+#stats .stat:nth-child(3){border-top:5px solid var(--orange)}
+#stats .stat:nth-child(4){border-top:5px solid var(--pink)}
+.person{border-top:4px solid var(--purple)}
 form{display:grid;gap:12px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .field{display:grid;gap:6px}
 label{font-size:13px;font-weight:bold}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font-size:15px}
+input,select{
+ width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:8px;background:white;font-size:15px;color:var(--dark)
+}
+input:focus,select:focus{outline:2px solid #b8c8ff;border-color:var(--blue)}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .table-wrap{overflow-x:auto}
@@ -37,15 +70,40 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-
 th{color:var(--muted);font-size:12px}
 .member-row{display:flex;gap:9px;align-items:center;margin:10px 0;flex-wrap:wrap}
 .member-row input{flex:1;min-width:140px}
-.category-card{padding:13px;background:#f8f9fc;border-radius:9px;margin:10px 0}
-.category-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.notice{padding:13px;border-radius:9px;background:#fff6dd;border:1px solid #f0dfaa;font-size:13px;line-height:1.5}
+.category-card{
+ padding:14px;background:#f7f8ff;border:1px solid #e7e8ff;
+ border-radius:11px;margin:12px 0
+}
+.category-line{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:9px 0;border-bottom:1px solid var(--line)
+}
+.category-line:last-child{border-bottom:0}
+.notice{
+ padding:13px;border-radius:9px;background:#fff6dd;
+ border:1px solid #f0dfaa;font-size:13px;line-height:1.5
+}
 .empty{text-align:center;color:var(--muted);padding:20px}
+.report-controls{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:13px;margin:16px 0
+}
+.report-heading{
+ padding:15px;border-radius:11px;
+ background:linear-gradient(110deg,#eaf0ff,#f3eaff);
+ margin:15px 0
+}
+.report-stat{border-top:5px solid var(--teal)}
+.report-person{border-left:5px solid var(--purple)}
+.report-actions{margin:15px 0}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:600px){header{padding:17px}main{margin-top:15px}.card{padding:14px}}
+@media(max-width:600px){
+ header{padding:17px}main{margin-top:15px}.card{padding:14px}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="header">
   <div><h1>Family360</h1><p>Your family expense manager</p></div>
@@ -103,41 +161,68 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  </form>
  </div>
 </section>
- 
-<section id="reports" class="hidden">
- <h2>Individual Spending Reports</h2>
- <div class="card">
-  <h3>Monthly Family Reports</h3>
-  <p class="muted">
-    Select a month to see everyone's purchases and download the report.
-  </p>
 
-  <div class="field">
+<section id="reports" class="hidden">
+ <h2>Family Spending Reports</h2>
+
+ <div class="card">
+  <h3>📊 Monthly, Quarterly & Yearly Reports</h3>
+  <p class="muted">Choose a reporting period to see family spending, individual totals, category details, and average monthly spending.</p>
+
+  <div class="report-controls">
+   <div class="field">
+    <label for="reportPeriod">Report type</label>
+    <select id="reportPeriod">
+     <option value="month">Monthly Report</option>
+     <option value="quarter">Quarterly Report</option>
+     <option value="year">Yearly Report</option>
+    </select>
+   </div>
+
+   <div class="field" id="monthWrap">
     <label for="exportMonth">Choose month</label>
-    <input type="month" id="exportMonth">
+    <select id="exportMonth"></select>
+   </div>
+
+   <div class="field" id="quarterWrap">
+    <label for="exportQuarter">Choose quarter</label>
+    <select id="exportQuarter">
+     <option value="1">Q1 - January to March</option>
+     <option value="2">Q2 - April to June</option>
+     <option value="3">Q3 - July to September</option>
+     <option value="4">Q4 - October to December</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="exportYear">Choose year</label>
+    <select id="exportYear"></select>
+   </div>
   </div>
 
-  <br>
-
-  <div class="grid">
-    <button onclick="exportMonthlyCSV()">
-      Download Excel / CSV
-    </button>
-
-    <button onclick="exportMonthlyPDF()">
-      Print / Save PDF
-    </button>
-
-    <button onclick="exportMonthlyJSON()">
-      Download JSON
-    </button>
+  <div class="report-actions">
+   <div class="field">
+    <label for="exportFormat">Print / Export Options</label>
+    <select id="exportFormat">
+     <option value="csv">Download Excel-compatible CSV</option>
+     <option value="pdf">Print / Save as PDF</option>
+     <option value="json">Download JSON Backup</option>
+    </select>
+   </div>
+   <br>
+   <button id="exportButton">Export Selected Report</button>
   </div>
 
   <div id="monthlyReportPreview"></div>
-</div>
+ </div>
+
  <div class="card">
- <div class="field"><label for="reportPerson">Choose a person</label><select id="reportPerson"></select></div>
- <div id="personReport"></div>
+  <h3>Individual Spending Reports</h3>
+  <div class="field">
+   <label for="reportPerson">Choose a person</label>
+   <select id="reportPerson"></select>
+  </div>
+  <div id="personReport"></div>
  </div>
 </section>
 
@@ -165,12 +250,14 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
  </div>
 </section>
 </main>
+
 <footer>Family360 · Family Expense Manager</footer>
 
 <script>
 const KEY="family360_complete_v4";
 const OLD="family360_data_v2";
 const START_CATEGORIES=["Groceries","Dining","Transportation","Clothing","School","Entertainment","Household","Health","Technology","Other"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const today=()=>new Date().toISOString().slice(0,10);
 const id=()=>crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random();
 
@@ -181,6 +268,7 @@ function fresh(){
   expenses:[]
  };
 }
+
 function migrate(old){
  let d=fresh();
  if(!old)return d;
@@ -196,6 +284,7 @@ function migrate(old){
  }
  return d;
 }
+
 function load(){
  try{
   let saved=localStorage.getItem(KEY);
@@ -204,10 +293,17 @@ function load(){
    if(d.members&&d.categories&&d.expenses)return d;
   }
   let old=localStorage.getItem(OLD);
-  if(old){let d=migrate(JSON.parse(old));localStorage.setItem(KEY,JSON.stringify(d));return d;}
- }catch(e){alert("Could not read saved information. Please keep your existing backup if you have one.");}
+  if(old){
+   let d=migrate(JSON.parse(old));
+   localStorage.setItem(KEY,JSON.stringify(d));
+   return d;
+  }
+ }catch(e){
+  alert("Could not read saved information. Please keep your existing backup if you have one.");
+ }
  return fresh();
 }
+
 let data=load();
 const $=id=>document.getElementById(id);
 const active=()=>data.members.filter(m=>!m.archived);
@@ -225,6 +321,7 @@ function renderSelects(){
  if(data.members.some(m=>m.id===oldr))r.value=oldr;
  $("category").innerHTML=data.categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
 }
+
 function renderDashboard(){
  let total=data.expenses.reduce((s,e)=>s+e.amount,0);
  let individual=data.expenses.filter(e=>e.type==="individual").reduce((s,e)=>s+e.amount,0);
@@ -240,24 +337,28 @@ function renderDashboard(){
  let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
  $("recent").innerHTML=list.map(e=>`<tr><td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No purchases yet.</td></tr>';
 }
+
 function renderHistory(){
  let list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
  $("history").innerHTML=list.map(e=>`<tr>
  <td>${esc(e.description)}</td><td>${esc(personName(e.memberId))}</td><td>${esc(e.category)}</td><td>${esc(e.type)}</td><td>${money(e.amount)}</td><td>${esc(e.date)}</td>
  <td><button class="danger small" onclick="deleteExpense('${e.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No expense history.</td></tr>';
 }
+
 function renderPeople(){
  $("peopleList").innerHTML=data.members.map(m=>`<div class="member-row">
  <input aria-label="Member name" maxlength="40" value="${esc(m.name)}" ${m.archived?"disabled":""} onchange="renamePerson('${m.id}',this.value)">
  ${m.archived?'<span class="muted">Archived</span>':`<button class="danger small" onclick="archivePerson('${m.id}')">Remove</button>`}
  </div>`).join("");
 }
+
 function renderCategories(){
  $("categoryList").innerHTML=data.categories.map(c=>`<div class="member-row">
  <input aria-label="Category name" maxlength="35" value="${esc(c.name)}" onchange="renameCategory('${c.id}',this.value)">
  <button class="danger small" onclick="deleteCategory('${c.id}')">Delete</button>
  </div>`).join("");
 }
+
 function renderReport(){
  let who=$("reportPerson").value;
  let m=member(who);
@@ -278,576 +379,509 @@ function renderReport(){
  $("personReport").innerHTML=html;
 }
 
-function getMonthlyReportData() {
-  const month = $("exportMonth").value;
+/* REPORT SELECTORS */
 
-  const purchases = data.expenses
-    .filter(e => !month || e.date.startsWith(month))
-    .sort((a,b) => a.date.localeCompare(b.date));
+function initReportSelectors(){
+ const currentYear=new Date().getFullYear();
+ const currentMonth=String(new Date().getMonth()+1).padStart(2,"0");
 
-  const people = data.members.map(person => {
-    const items = purchases.filter(
-      e => e.memberId === person.id
-    );
+ $("exportMonth").innerHTML=MONTHS.map((m,i)=>
+  `<option value="${String(i+1).padStart(2,"0")}">${m}</option>`
+ ).join("");
 
-    const total = items.reduce(
-      (sum,e) => sum + Number(e.amount), 0
-    );
+ $("exportMonth").value=currentMonth;
 
-    const categories = data.categories.map(category => {
-      const categoryItems = items.filter(
-        e => e.category === category.name
-      );
-
-      return {
-        category: category.name,
-        purchases: categoryItems,
-        total: categoryItems.reduce(
-          (sum,e) => sum + Number(e.amount), 0
-        )
-      };
-    }).filter(c => c.purchases.length > 0);
-
-    return {
-      name: person.name,
-      archived: person.archived,
-      purchases: items,
-      categories,
-      total
-    };
-  });
-
-  return {
-    month: month || "All months",
-    people,
-    total: purchases.reduce(
-      (sum,e) => sum + Number(e.amount), 0
-    ),
-    purchaseCount: purchases.length
-  };
+ updateYearOptions(currentYear);
 }
 
-function renderMonthlyReport() {
-  const report = getMonthlyReportData();
+function updateYearOptions(preferredYear){
+ const currentValue=$("exportYear").value;
+ const years=new Set([new Date().getFullYear()]);
 
-  let html = `
-    <h3>Report: ${esc(report.month)}</h3>
+ data.expenses.forEach(e=>{
+  if(e.date&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)){
+   years.add(Number(e.date.slice(0,4)));
+  }
+ });
+
+ $("exportYear").innerHTML=[...years].sort((a,b)=>b-a)
+  .map(y=>`<option value="${y}">${y}</option>`).join("");
+
+ const wanted=preferredYear||currentValue||String(new Date().getFullYear());
+ if(years.has(Number(wanted)))$("exportYear").value=String(wanted);
+}
+
+function updateReportControls(){
+ const type=$("reportPeriod").value;
+ $("monthWrap").classList.toggle("hidden",type!=="month");
+ $("quarterWrap").classList.toggle("hidden",type!=="quarter");
+ renderMonthlyReport();
+}
+
+function selectedPeriod(){
+ const type=$("reportPeriod").value;
+ const year=Number($("exportYear").value);
+ let startMonth,endMonth,label,monthCount;
+
+ if(type==="month"){
+  const month=$("exportMonth").value;
+  startMonth=month;
+  endMonth=month;
+  label=MONTHS[Number(month)-1]+" "+year;
+  monthCount=1;
+ }else if(type==="quarter"){
+  const quarter=Number($("exportQuarter").value);
+  startMonth=String((quarter-1)*3+1).padStart(2,"0");
+  endMonth=String(quarter*3).padStart(2,"0");
+  label="Q"+quarter+" "+year;
+  monthCount=3;
+ }else{
+  startMonth="01";
+  endMonth="12";
+  label="Year "+year;
+  monthCount=12;
+ }
+
+ return {
+  type,year,start:startMonth,end:endMonth,label,monthCount
+ };
+}
+
+/* REPORT CALCULATIONS */
+
+function getMonthlyReportData(){
+ const period=selectedPeriod();
+
+ const purchases=data.expenses.filter(e=>{
+  if(!e.date||e.date.length<7)return false;
+  const month=e.date.slice(0,7);
+  return month>=`${period.year}-${period.start}`&&
+         month<=`${period.year}-${period.end}`;
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+
+ const people=data.members.map(person=>{
+  const items=purchases.filter(e=>e.memberId===person.id);
+  const total=items.reduce((sum,e)=>sum+Number(e.amount),0);
+  const individualTotal=items.filter(e=>e.type==="individual")
+   .reduce((sum,e)=>sum+Number(e.amount),0);
+
+  const categories=data.categories.map(category=>{
+   const categoryItems=items.filter(e=>e.category===category.name);
+   return {
+    category:category.name,
+    purchases:categoryItems,
+    total:categoryItems.reduce((sum,e)=>sum+Number(e.amount),0)
+   };
+  }).filter(c=>c.purchases.length>0);
+
+  return {
+   id:person.id,
+   name:person.name,
+   archived:person.archived,
+   purchases:items,
+   categories,
+   total,
+   individualTotal,
+   monthlyAverage:total/period.monthCount
+  };
+ });
+
+ const total=purchases.reduce((sum,e)=>sum+Number(e.amount),0);
+ const individualTotal=purchases.filter(e=>e.type==="individual")
+  .reduce((sum,e)=>sum+Number(e.amount),0);
+
+ return {
+  ...period,
+  people,
+  purchases,
+  total,
+  individualTotal,
+  monthlyAverage:total/period.monthCount,
+  purchaseCount:purchases.length
+ };
+}
+
+/* REPORT PREVIEW */
+
+function renderMonthlyReport(){
+ const report=getMonthlyReportData();
+
+ let html=`
+  <div class="report-heading">
+   <h2>${esc(report.label)} Family Report</h2>
+   <p class="muted">Spending summary for the selected reporting period.</p>
+  </div>
+
+  <div class="grid">
+   <div class="stat report-stat">
+    <p>Family Spending</p>
+    <strong>${money(report.total)}</strong>
+   </div>
+   <div class="stat">
+    <p>Average Monthly Family Spending</p>
+    <strong>${money(report.monthlyAverage)}</strong>
+   </div>
+   <div class="stat">
+    <p>Individual Purchases</p>
+    <strong>${money(report.individualTotal)}</strong>
+   </div>
+   <div class="stat">
+    <p>Total Purchases</p>
+    <strong>${report.purchaseCount}</strong>
+   </div>
+  </div>
+ `;
+
+ report.people.forEach(person=>{
+  html+=`
+   <div class="category-card report-person">
+    <h3>${esc(person.name)} ${person.archived?"(Archived)":""}</h3>
     <div class="grid">
-      <div class="stat">
-        <p>Family Spending</p>
-        <strong>${money(report.total)}</strong>
-      </div>
-      <div class="stat">
-        <p>Total Purchases</p>
-        <strong>${report.purchaseCount}</strong>
-      </div>
+     <div><p class="muted">Total spending</p><strong>${money(person.total)}</strong></div>
+     <div><p class="muted">Monthly average</p><strong>${money(person.monthlyAverage)}</strong></div>
+     <div><p class="muted">Individual purchases</p><strong>${money(person.individualTotal)}</strong></div>
     </div>
   `;
 
-  report.people.forEach(person => {
-    html += `
-      <div class="category-card">
-        <h3>${esc(person.name)}
-          ${person.archived ? "(Archived)" : ""}
-        </h3>
-        <strong>${money(person.total)}</strong>
-    `;
-
-    if (!person.purchases.length) {
-      html += `<p class="muted">No purchases this month.</p>`;
-    }
-
-    person.categories.forEach(category => {
-      html += `
-        <div class="category-line">
-          <strong>${esc(category.category)}</strong>
-          <strong>${money(category.total)}</strong>
-        </div>
-      `;
-
-      category.purchases.forEach(item => {
-        html += `
-          <div class="category-line">
-            <span>
-              ${esc(item.description)}
-              <span class="muted">(${esc(item.date)})</span>
-            </span>
-            <span>${money(item.amount)}</span>
-          </div>
-        `;
-      });
-    });
-
-    html += `</div>`;
-  });
-
-  $("monthlyReportPreview").innerHTML = html;
-}
-
-function csvCell(value) {
-  return '"' + String(value ?? "").replace(/"/g,'""') + '"';
-}
-
-function downloadReport(filename, content, type) {
-  const blob = new Blob([content], {type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-function exportMonthlyCSV() {
-  const report = getMonthlyReportData();
-
-  const rows = [[
-    "Month",
-    "Person",
-    "Purchase",
-    "Category",
-    "Expense Type",
-    "Date",
-    "Amount"
-  ]];
-
-  report.people.forEach(person => {
-    person.purchases.forEach(item => {
-      rows.push([
-        report.month,
-        person.name,
-        item.description,
-        item.category,
-        item.type,
-        item.date,
-        Number(item.amount).toFixed(2)
-      ]);
-    });
-  });
-
-  const csv = "\uFEFF" + rows.map(row =>
-    row.map(csvCell).join(",")
-  ).join("\r\n");
-
-  downloadReport(
-    "Family360-Monthly-Report.csv",
-    csv,
-    "text/csv;charset=utf-8"
-  );
-}
-
-function exportMonthlyJSON() {
-  const report = getMonthlyReportData();
-
-  downloadReport(
-    "Family360-Monthly-Report.json",
-    JSON.stringify(report,null,2),
-    "application/json"
-  );
-}
-
-function exportMonthlyPDF() {
-  const report = getMonthlyReportData();
-
-  let content = `
-    <html>
-    <head>
-      <title>Family360 Monthly Report</title>
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          padding: 25px;
-          color: #192640;
-        }
-        h1 { color: #315bea; }
-        h2 { border-bottom: 1px solid #ddd; padding-bottom: 7px; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
-        th, td { border-bottom: 1px solid #ddd; padding: 9px; text-align: left; }
-        .total { font-size: 20px; font-weight: bold; }
-        @media print {
-          button { display: none; }
-        }
-      </style>
-    </head>
-    <body>
-      <h1>Family360</h1>
-      <h2>Monthly Family Expense Report: ${esc(report.month)}</h2>
-      <p class="total">Family Total: ${money(report.total)}</p>
-      <p>Total Purchases: ${report.purchaseCount}</p>
-  `;
-
-  report.people.forEach(person => {
-    content += `
-      <h2>${esc(person.name)} ${person.archived ? "(Archived)" : ""}</h2>
-      <p><strong>Person Total: ${money(person.total)}</strong></p>
-      <table>
-        <tr>
-          <th>Purchase</th>
-          <th>Category</th>
-          <th>Type</th>
-          <th>Date</th>
-          <th>Amount</th>
-        </tr>
-    `;
-
-    person.purchases.forEach(item => {
-      content += `
-        <tr>
-          <td>${esc(item.description)}</td>
-          <td>${esc(item.category)}</td>
-          <td>${esc(item.type)}</td>
-          <td>${esc(item.date)}</td>
-          <td>${money(item.amount)}</td>
-        </tr>
-      `;
-    });
-
-    if (!person.purchases.length) {
-      content += `<tr><td colspan="5">No purchases this month.</td></tr>`;
-    }
-
-    content += `</table>`;
-  });
-
-  content += `
-      <button onclick="window.print()">Print / Save as PDF</button>
-    </body>
-    </html>
-  `;
-
-  const printWindow = window.open("", "_blank");
-
-  if (!printWindow) {
-    alert("Please allow pop-ups to create your PDF report.");
-    return;
+  if(!person.purchases.length){
+   html+='<p class="muted">No purchases during this period.</p>';
   }
 
-  printWindow.document.open();
-  printWindow.document.write(content);
-  printWindow.document.close();
-}
-
-function getMonthlyReportData() {
-  const month = $("exportMonth").value;
-
-  const purchases = data.expenses
-    .filter(e => !month || e.date.startsWith(month))
-    .sort((a,b) => a.date.localeCompare(b.date));
-
-  const people = data.members.map(person => {
-    const items = purchases.filter(
-      e => e.memberId === person.id
-    );
-
-    const total = items.reduce(
-      (sum,e) => sum + Number(e.amount), 0
-    );
-
-    const categories = data.categories.map(category => {
-      const categoryItems = items.filter(
-        e => e.category === category.name
-      );
-
-      return {
-        category: category.name,
-        purchases: categoryItems,
-        total: categoryItems.reduce(
-          (sum,e) => sum + Number(e.amount), 0
-        )
-      };
-    }).filter(c => c.purchases.length > 0);
-
-    return {
-      name: person.name,
-      archived: person.archived,
-      purchases: items,
-      categories,
-      total
-    };
-  });
-
-  return {
-    month: month || "All months",
-    people,
-    total: purchases.reduce(
-      (sum,e) => sum + Number(e.amount), 0
-    ),
-    purchaseCount: purchases.length
-  };
-}
-
-function renderMonthlyReport() {
-  const report = getMonthlyReportData();
-
-  let html = `
-    <h3>Report: ${esc(report.month)}</h3>
-    <div class="grid">
-      <div class="stat">
-        <p>Family Spending</p>
-        <strong>${money(report.total)}</strong>
-      </div>
-      <div class="stat">
-        <p>Total Purchases</p>
-        <strong>${report.purchaseCount}</strong>
-      </div>
+  person.categories.forEach(category=>{
+   html+=`
+    <div class="category-line">
+     <strong>${esc(category.category)}</strong>
+     <strong>${money(category.total)}</strong>
     </div>
-  `;
+   `;
 
-  report.people.forEach(person => {
-    html += `
-      <div class="category-card">
-        <h3>${esc(person.name)}
-          ${person.archived ? "(Archived)" : ""}
-        </h3>
-        <strong>${money(person.total)}</strong>
+   category.purchases.forEach(item=>{
+    html+=`
+     <div class="category-line">
+      <span>${esc(item.description)}
+       <span class="muted">(${esc(item.date)})</span>
+      </span>
+      <span>${money(item.amount)}</span>
+     </div>
     `;
-
-    if (!person.purchases.length) {
-      html += `<p class="muted">No purchases this month.</p>`;
-    }
-
-    person.categories.forEach(category => {
-      html += `
-        <div class="category-line">
-          <strong>${esc(category.category)}</strong>
-          <strong>${money(category.total)}</strong>
-        </div>
-      `;
-
-      category.purchases.forEach(item => {
-        html += `
-          <div class="category-line">
-            <span>
-              ${esc(item.description)}
-              <span class="muted">(${esc(item.date)})</span>
-            </span>
-            <span>${money(item.amount)}</span>
-          </div>
-        `;
-      });
-    });
-
-    html += `</div>`;
+   });
   });
 
-  $("monthlyReportPreview").innerHTML = html;
+  html+="</div>";
+ });
+
+ $("monthlyReportPreview").innerHTML=html;
 }
 
-function csvCell(value) {
-  return '"' + String(value ?? "").replace(/"/g,'""') + '"';
+/* EXPORT FUNCTIONS */
+
+function csvCell(value){
+ return '"'+String(value??"").replace(/"/g,'""')+'"';
 }
 
-function downloadReport(filename, content, type) {
-  const blob = new Blob([content], {type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  URL.revokeObjectURL(url);
+function downloadReport(filename,content,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-function exportMonthlyCSV() {
-  const report = getMonthlyReportData();
+function exportMonthlyCSV(){
+ const report=getMonthlyReportData();
 
-  const rows = [[
-    "Month",
-    "Person",
-    "Purchase",
-    "Category",
-    "Expense Type",
-    "Date",
-    "Amount"
-  ]];
+ const rows=[[
+  "Reporting Period","Person","Purchase","Category",
+  "Expense Type","Date","Amount"
+ ]];
 
-  report.people.forEach(person => {
-    person.purchases.forEach(item => {
-      rows.push([
-        report.month,
-        person.name,
-        item.description,
-        item.category,
-        item.type,
-        item.date,
-        Number(item.amount).toFixed(2)
-      ]);
-    });
+ report.people.forEach(person=>{
+  person.purchases.forEach(item=>{
+   rows.push([
+    report.label,
+    person.name,
+    item.description,
+    item.category,
+    item.type,
+    item.date,
+    Number(item.amount).toFixed(2)
+   ]);
   });
+ });
 
-  const csv = "\uFEFF" + rows.map(row =>
-    row.map(csvCell).join(",")
-  ).join("\r\n");
+ rows.push([]);
+ rows.push(["Family Total",report.total.toFixed(2)]);
+ rows.push(["Average Monthly Family Spending",report.monthlyAverage.toFixed(2)]);
 
-  downloadReport(
-    "Family360-Monthly-Report.csv",
-    csv,
-    "text/csv;charset=utf-8"
-  );
+ const csv="\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+
+ downloadReport(
+  "Family360-"+report.label.replace(/\s+/g,"-")+"-Report.csv",
+  csv,
+  "text/csv;charset=utf-8"
+ );
 }
 
-function exportMonthlyJSON() {
-  const report = getMonthlyReportData();
+function exportMonthlyJSON(){
+ const report=getMonthlyReportData();
 
-  downloadReport(
-    "Family360-Monthly-Report.json",
-    JSON.stringify(report,null,2),
-    "application/json"
-  );
+ downloadReport(
+  "Family360-"+report.label.replace(/\s+/g,"-")+"-Report.json",
+  JSON.stringify(report,null,2),
+  "application/json"
+ );
 }
 
-function exportMonthlyPDF() {
-  const report = getMonthlyReportData();
+function exportMonthlyPDF(){
+ const report=getMonthlyReportData();
 
-  let content = `
-    <html>
-    <head>
-      <title>Family360 Monthly Report</title>
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          padding: 25px;
-          color: #192640;
-        }
-        h1 { color: #315bea; }
-        h2 { border-bottom: 1px solid #ddd; padding-bottom: 7px; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
-        th, td { border-bottom: 1px solid #ddd; padding: 9px; text-align: left; }
-        .total { font-size: 20px; font-weight: bold; }
-        @media print {
-          button { display: none; }
-        }
-      </style>
-    </head>
-    <body>
-      <h1>Family360</h1>
-      <h2>Monthly Family Expense Report: ${esc(report.month)}</h2>
-      <p class="total">Family Total: ${money(report.total)}</p>
-      <p>Total Purchases: ${report.purchaseCount}</p>
+ let content=`
+  <!DOCTYPE html>
+  <html>
+  <head>
+   <title>Family360 ${esc(report.label)} Report</title>
+   <style>
+    body{font-family:Arial,sans-serif;padding:25px;color:#192640}
+    h1{color:#315bea}
+    h2{border-bottom:1px solid #ddd;padding-bottom:7px}
+    table{width:100%;border-collapse:collapse;margin-bottom:25px}
+    th,td{border-bottom:1px solid #ddd;padding:9px;text-align:left}
+    .total{font-size:20px;font-weight:bold}
+    .summary{background:#f0f3ff;padding:15px;border-radius:8px}
+    @media print{button{display:none}}
+   </style>
+  </head>
+  <body>
+   <h1>Family360</h1>
+   <h2>${esc(report.label)} Family Expense Report</h2>
+   <div class="summary">
+    <p class="total">Family Total: ${money(report.total)}</p>
+    <p>Average Monthly Family Spending: ${money(report.monthlyAverage)}</p>
+    <p>Individual Purchases: ${money(report.individualTotal)}</p>
+    <p>Total Purchases: ${report.purchaseCount}</p>
+   </div>
+ `;
+
+ report.people.forEach(person=>{
+  content+=`
+   <h2>${esc(person.name)} ${person.archived?"(Archived)":""}</h2>
+   <p><strong>Total spending: ${money(person.total)}</strong></p>
+   <p>Average monthly spending: ${money(person.monthlyAverage)}</p>
+   <table>
+    <tr>
+     <th>Purchase</th><th>Category</th><th>Type</th>
+     <th>Date</th><th>Amount</th>
+    </tr>
   `;
 
-  report.people.forEach(person => {
-    content += `
-      <h2>${esc(person.name)} ${person.archived ? "(Archived)" : ""}</h2>
-      <p><strong>Person Total: ${money(person.total)}</strong></p>
-      <table>
-        <tr>
-          <th>Purchase</th>
-          <th>Category</th>
-          <th>Type</th>
-          <th>Date</th>
-          <th>Amount</th>
-        </tr>
-    `;
-
-    person.purchases.forEach(item => {
-      content += `
-        <tr>
-          <td>${esc(item.description)}</td>
-          <td>${esc(item.category)}</td>
-          <td>${esc(item.type)}</td>
-          <td>${esc(item.date)}</td>
-          <td>${money(item.amount)}</td>
-        </tr>
-      `;
-    });
-
-    if (!person.purchases.length) {
-      content += `<tr><td colspan="5">No purchases this month.</td></tr>`;
-    }
-
-    content += `</table>`;
+  person.purchases.forEach(item=>{
+   content+=`
+    <tr>
+     <td>${esc(item.description)}</td>
+     <td>${esc(item.category)}</td>
+     <td>${esc(item.type)}</td>
+     <td>${esc(item.date)}</td>
+     <td>${money(item.amount)}</td>
+    </tr>
+   `;
   });
 
-  content += `
-      <button onclick="window.print()">Print / Save as PDF</button>
-    </body>
-    </html>
-  `;
-
-  const printWindow = window.open("", "_blank");
-
-  if (!printWindow) {
-    alert("Please allow pop-ups to create your PDF report.");
-    return;
+  if(!person.purchases.length){
+   content+='<tr><td colspan="5">No purchases during this period.</td></tr>';
   }
 
-  printWindow.document.open();
-  printWindow.document.write(content);
-  printWindow.document.close();
+  content+="</table>";
+ });
+
+ content+=`
+   <button onclick="window.print()">Print / Save as PDF</button>
+  </body>
+  </html>
+ `;
+
+ const printWindow=window.open("","_blank");
+
+ if(!printWindow){
+  alert("Please allow pop-ups to create your PDF report.");
+  return;
+ }
+
+ printWindow.document.open();
+ printWindow.document.write(content);
+ printWindow.document.close();
 }
- function render(){
- renderSelects();renderDashboard();renderHistory();renderPeople();renderCategories();renderReport();
+
+function exportSelectedReport(){
+ const format=$("exportFormat").value;
+ if(format==="csv")exportMonthlyCSV();
+ else if(format==="pdf")exportMonthlyPDF();
+ else if(format==="json")exportMonthlyJSON();
 }
+
+/* GENERAL RENDERING */
+
+function render(){
+ renderSelects();
+ renderDashboard();
+ renderHistory();
+ renderPeople();
+ renderCategories();
+ renderReport();
+ renderMonthlyReport();
+}
+
 function renamePerson(id,name){
  let m=member(id),v=name.trim();
  if(!m||m.archived)return;
  if(!v){alert("Enter a name.");renderPeople();return;}
  m.name=v;save();render();
 }
+
 function archivePerson(id){
- let m=member(id);if(!m||m.archived)return;
+ let m=member(id);
+ if(!m||m.archived)return;
  if(!confirm(`Remove ${m.name} from the active family list? Old purchases will remain.`))return;
  m.archived=true;save();render();
 }
+
 function renameCategory(id,name){
  let c=data.categories.find(x=>x.id===id),v=name.trim();
  if(!c)return;
  if(!v){alert("Enter a category name.");renderCategories();return;}
- if(data.categories.some(x=>x.id!==id&&x.name.toLowerCase()===v.toLowerCase())){alert("That category already exists.");renderCategories();return;}
- let old=c.name;c.name=v;
+ if(data.categories.some(x=>x.id!==id&&x.name.toLowerCase()===v.toLowerCase())){
+  alert("That category already exists.");
+  renderCategories();
+  return;
+ }
+ let old=c.name;
+ c.name=v;
  data.expenses.forEach(e=>{if(e.category===old)e.category=v;});
  save();render();
 }
+
 function deleteCategory(id){
- let c=data.categories.find(x=>x.id===id);if(!c)return;
- if(data.expenses.some(e=>e.category===c.name)){alert("This category has purchases. Rename it or delete those purchases before removing the category.");return;}
+ let c=data.categories.find(x=>x.id===id);
+ if(!c)return;
+ if(data.expenses.some(e=>e.category===c.name)){
+  alert("This category has purchases. Rename it or delete those purchases before removing the category.");
+  return;
+ }
  if(!confirm(`Delete category ${c.name}?`))return;
- data.categories=data.categories.filter(x=>x.id!==id);save();render();
+ data.categories=data.categories.filter(x=>x.id!==id);
+ save();render();
 }
+
 function deleteExpense(id){
- let e=data.expenses.find(x=>x.id===id);if(!e)return;
+ let e=data.expenses.find(x=>x.id===id);
+ if(!e)return;
  if(!confirm(`Delete ${e.description}?`))return;
- data.expenses=data.expenses.filter(x=>x.id!==id);save();render();
+ data.expenses=data.expenses.filter(x=>x.id!==id);
+ save();render();
 }
+
+/* EVENT LISTENERS */
+
 $("expenseForm").addEventListener("submit",ev=>{
  ev.preventDefault();
- let description=$("description").value.trim(),amount=Number($("amount").value),memberId=$("person").value;
- if(!description||!Number.isFinite(amount)||amount<=0||!memberId){alert("Check the purchase details.");return;}
- data.expenses.push({id:id(),description,amount,memberId,category:$("category").value,type:$("type").value,date:$("date").value});
- save();ev.target.reset();$("date").value=today();render();alert("Purchase saved!");
+
+ let description=$("description").value.trim();
+ let amount=Number($("amount").value);
+ let memberId=$("person").value;
+
+ if(!description||!Number.isFinite(amount)||amount<=0||!memberId){
+  alert("Check the purchase details.");
+  return;
+ }
+
+ data.expenses.push({
+  id:id(),
+  description,
+  amount,
+  memberId,
+  category:$("category").value,
+  type:$("type").value,
+  date:$("date").value
+ });
+
+ save();
+ updateYearOptions();
+ ev.target.reset();
+ $("date").value=today();
+ render();
+ alert("Purchase saved!");
 });
+
 $("addPerson").addEventListener("submit",ev=>{
- ev.preventDefault();let name=$("newPerson").value.trim();if(!name)return;
- data.members.push({id:id(),name,archived:false});save();ev.target.reset();render();
+ ev.preventDefault();
+ let name=$("newPerson").value.trim();
+ if(!name)return;
+ data.members.push({id:id(),name,archived:false});
+ save();
+ ev.target.reset();
+ render();
 });
+
 $("addCategory").addEventListener("submit",ev=>{
- ev.preventDefault();let name=$("newCategory").value.trim();if(!name)return;
- if(data.categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("That category already exists.");return;}
- data.categories.push({id:id(),name});save();ev.target.reset();render();
+ ev.preventDefault();
+ let name=$("newCategory").value.trim();
+ if(!name)return;
+ if(data.categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+  alert("That category already exists.");
+  return;
+ }
+ data.categories.push({id:id(),name});
+ save();
+ ev.target.reset();
+ render();
 });
+
 $("reportPerson").addEventListener("change",renderReport);
+$("reportPeriod").addEventListener("change",updateReportControls);
+$("exportMonth").addEventListener("change",renderMonthlyReport);
+$("exportQuarter").addEventListener("change",renderMonthlyReport);
+$("exportYear").addEventListener("change",renderMonthlyReport);
+$("exportButton").addEventListener("click",exportSelectedReport);
+
 $("clearHistory").addEventListener("click",()=>{
  if(!data.expenses.length){alert("History is already empty.");return;}
  if(!confirm("Delete every saved purchase? This cannot be undone."))return;
  if(!confirm("Final confirmation: clear all expense history?"))return;
- data.expenses=[];save();render();alert("Expense history cleared.");
+ data.expenses=[];
+ save();
+ updateYearOptions();
+ render();
+ alert("Expense history cleared.");
 });
+
 $("backup").addEventListener("click",()=>{
  let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- let url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="Family360-backup.json";a.click();URL.revokeObjectURL(url);
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;
+ a.download="Family360-backup.json";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
  b.classList.add("active");
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- $(b.dataset.page).classList.remove("hidden");render();
+ $(b.dataset.page).classList.remove("hidden");
+ render();
 }));
+
+/* STARTUP */
+
 $("date").value=today();
+initReportSelectors();
+updateReportControls();
 render();
 </script>
 </body>
