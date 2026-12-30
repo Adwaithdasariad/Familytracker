@@ -5,100 +5,441 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family360</title>
+
 <style>
-
-/* LEFT SIDEBAR NAVIGATION */
-
-.app-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
-  max-width: 1400px;
-  margin: 25px auto;
-  padding: 0 18px;
+:root{
+ --navy:#071923;
+ --navy-2:#0d2930;
+ --gold:#d6b45d;
+ --gold-light:#f0d58c;
+ --emerald:#16845a;
+ --text:#f2f7f4;
+ --muted:#afc2ba;
+ --line:rgba(214,180,93,.30);
+ --purple:#a78bfa;
+ --teal:#36c6b2;
+ --orange:#f0a34a;
+ --pink:#e879b5;
 }
 
-.sidebar {
-  width: 225px;
-  min-width: 225px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 13px;
-  background: rgba(7, 25, 35, 0.78);
-  border: 1px solid rgba(214, 180, 93, 0.35);
-  border-radius: 16px;
-  backdrop-filter: blur(16px);
-  position: sticky;
-  top: 20px;
+*{box-sizing:border-box}
+
+html{
+ min-height:100%;
+ background:var(--navy);
+ scroll-behavior:smooth;
 }
 
-.sidebar-title {
-  color: var(--gold-light);
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  padding: 8px 10px 16px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 8px;
+body{
+ margin:0;
+ min-height:100vh;
+ background:
+  linear-gradient(rgba(5,15,27,.62),rgba(5,20,28,.78)),
+  url("family360-twilight.png") center center / cover fixed no-repeat;
+ color:var(--text);
+ font-family:Arial,sans-serif;
 }
 
-.sidebar button {
-  width: 100%;
-  text-align: left;
-  padding: 14px;
-  border-radius: 10px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text);
+header{
+ position:relative;
+ z-index:2;
+ background:linear-gradient(110deg,rgba(7,25,35,.94),rgba(16,75,59,.88),rgba(146,112,45,.85));
+ padding:22px 25px;
+ border-bottom:1px solid rgba(240,213,140,.42);
+ box-shadow:0 8px 28px rgba(0,0,0,.25);
+ backdrop-filter:blur(14px);
 }
 
-.sidebar button:hover {
-  background: rgba(214, 180, 93, 0.12);
-  transform: translateX(3px);
+.header{
+ max-width:1450px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
 }
 
-.sidebar button.active {
-  background: linear-gradient(110deg, #d6b45d, #a98131);
-  color: #14251f;
-  border-color: var(--gold-light);
+header h1{
+ margin:0;
+ color:var(--gold-light);
+ letter-spacing:1px;
+ font-size:29px;
 }
 
-.page-content {
-  flex: 1;
-  min-width: 0;
+header p{
+ margin:5px 0 0;
+ color:#d2e0d8;
+ font-size:13px;
 }
 
-@media (max-width: 700px) {
-  .app-layout {
-    flex-direction: column;
-    gap: 14px;
-  }
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
 
-  .sidebar {
-    width: 100%;
-    min-width: 0;
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+.family-picker{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:var(--gold-light);
+ font-weight:bold;
+}
 
-  .sidebar-title {
-    width: 100%;
-  }
+.family-picker select{
+ min-width:160px;
+ width:auto;
+}
 
-  .sidebar button {
-    width: auto;
-    flex: 1 1 120px;
-    text-align: center;
-  }
+main{
+ max-width:1500px;
+ margin:25px auto;
+ padding:0 18px;
+ position:relative;
+ z-index:1;
+}
 
-  .page-content {
-    width: 100%;
-  }
+/* LEFT SIDEBAR */
+
+.app-layout{
+ display:flex;
+ align-items:flex-start;
+ gap:22px;
+}
+
+.sidebar{
+ width:230px;
+ min-width:230px;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ padding:18px 13px;
+ background:rgba(7,25,35,.72);
+ border:1px solid var(--line);
+ border-radius:17px;
+ backdrop-filter:blur(18px);
+ box-shadow:0 12px 35px rgba(0,0,0,.25);
+ position:sticky;
+ top:20px;
+}
+
+.sidebar-title{
+ color:var(--gold-light);
+ font-size:14px;
+ font-weight:bold;
+ letter-spacing:2px;
+ padding:8px 10px 17px;
+ border-bottom:1px solid var(--line);
+ margin-bottom:8px;
+}
+
+.sidebar button{
+ width:100%;
+ text-align:left;
+ padding:14px;
+ border-radius:10px;
+ background:transparent;
+ border:1px solid transparent;
+ color:var(--text);
+ box-shadow:none;
+}
+
+.sidebar button:hover{
+ background:rgba(214,180,93,.13);
+ transform:translateX(3px);
+ box-shadow:none;
+}
+
+.sidebar button.active{
+ background:linear-gradient(110deg,#d6b45d,#a98131);
+ color:#14251f;
+ border-color:var(--gold-light);
+}
+
+.page-content{
+ flex:1;
+ min-width:0;
+}
+
+/* BUTTONS */
+
+button{
+ border:1px solid rgba(240,213,140,.55);
+ border-radius:9px;
+ padding:11px 15px;
+ background:linear-gradient(135deg,#17734f,#10513e);
+ color:#fff;
+ font-weight:bold;
+ cursor:pointer;
+ transition:transform .15s,opacity .15s,box-shadow .15s;
+ box-shadow:0 3px 10px rgba(0,0,0,.14);
+}
+
+button:hover{
+ opacity:1;
+ transform:translateY(-1px);
+ box-shadow:0 5px 16px rgba(214,180,93,.18);
+}
+
+button.secondary{
+ background:#183b3d;
+ color:var(--gold-light);
+ border-color:var(--line);
+}
+
+button.danger{
+ background:linear-gradient(135deg,#a8323e,#7e2632);
+ border-color:#e17b83;
+}
+
+button.small{
+ padding:7px 10px;
+ font-size:12px;
+}
+
+/* GLASS PANELS */
+
+.card,.stat{
+ background:linear-gradient(
+  145deg,
+  rgba(13,48,52,.70),
+  rgba(9,36,42,.65)
+ );
+ color:var(--text);
+ border:1px solid rgba(214,180,93,.32);
+ border-radius:15px;
+ padding:19px;
+ margin-bottom:17px;
+ box-shadow:0 10px 30px rgba(0,0,0,.22);
+ backdrop-filter:blur(17px);
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:13px;
+}
+
+.stat p{
+ color:var(--muted);
+ margin:0 0 9px;
+}
+
+.stat strong{
+ font-size:24px;
+ color:#f4f7f4;
+}
+
+#stats .stat:nth-child(1){border-top:4px solid var(--gold)}
+#stats .stat:nth-child(2){border-top:4px solid var(--teal)}
+#stats .stat:nth-child(3){border-top:4px solid var(--orange)}
+#stats .stat:nth-child(4){border-top:4px solid var(--pink)}
+
+.person{border-top:4px solid var(--purple)}
+
+/* FORMS */
+
+form{display:grid;gap:12px}
+
+.fields{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:12px;
+}
+
+.field{display:grid;gap:6px}
+
+label{
+ font-size:13px;
+ font-weight:bold;
+ color:#dce9e2;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid rgba(214,180,93,.35);
+ border-radius:8px;
+ background:rgba(16,47,53,.85);
+ font-size:15px;
+ color:#f7faf8;
+}
+
+input::placeholder,textarea::placeholder{
+ color:#9db2a8;
+}
+
+input:focus,select:focus,textarea:focus{
+ outline:2px solid rgba(32,168,115,.5);
+ border-color:var(--gold);
+}
+
+select option{
+ background:#102f35;
+ color:#f7faf8;
+}
+
+.hidden{display:none!important}
+.muted{color:var(--muted)!important}
+
+/* TABLES */
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:600px;
+ color:var(--text);
+}
+
+th,td{
+ text-align:left;
+ padding:11px 9px;
+ border-bottom:1px solid rgba(255,255,255,.10);
+ font-size:14px;
+}
+
+th{
+ color:var(--gold-light);
+ font-size:12px;
+ background:rgba(214,180,93,.08);
+}
+
+td{color:#e8f0eb}
+
+tbody tr:hover{
+ background:rgba(32,168,115,.09);
+}
+
+/* PEOPLE AND CATEGORIES */
+
+.member-row{
+ display:flex;
+ gap:9px;
+ align-items:center;
+ margin:10px 0;
+ flex-wrap:wrap;
+}
+
+.member-row input{
+ flex:1;
+ min-width:140px;
+}
+
+.category-card{
+ padding:14px;
+ background:rgba(18,59,61,.58);
+ border:1px solid var(--line);
+ border-radius:11px;
+ margin:12px 0;
+ color:var(--text);
+ backdrop-filter:blur(12px);
+}
+
+.category-line{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:9px 0;
+ border-bottom:1px solid rgba(255,255,255,.10);
+}
+
+.category-line:last-child{border-bottom:0}
+
+/* REPORTS */
+
+.notice{
+ padding:13px;
+ border-radius:9px;
+ background:rgba(128,94,31,.18);
+ border:1px solid rgba(214,180,93,.42);
+ color:#f2e5bd;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:20px;
+}
+
+.report-controls{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:13px;
+ margin:16px 0;
+}
+
+.report-heading{
+ padding:15px;
+ border-radius:11px;
+ background:linear-gradient(110deg,rgba(23,115,79,.35),rgba(169,129,49,.20));
+ border:1px solid var(--line);
+ margin:15px 0;
+}
+
+.report-heading h2{color:var(--gold-light)}
+.report-stat{border-top:4px solid var(--teal)}
+.report-person{border-left:4px solid var(--gold)}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:12px;
+ position:relative;
+ z-index:1;
+}
+
+h2,h3,h4{color:var(--gold-light)}
+p{line-height:1.5}
+hr{border:0;border-top:1px solid var(--line)}
+a{color:var(--gold-light)}
+
+*{scrollbar-color:#9b7b3c #102b32}
+
+/* MOBILE */
+
+@media(max-width:750px){
+ .app-layout{
+  flex-direction:column;
+  gap:14px;
+ }
+
+ .sidebar{
+  width:100%;
+  min-width:0;
+  position:static;
+  flex-direction:row;
+  flex-wrap:wrap;
+ }
+
+ .sidebar-title{width:100%}
+
+ .sidebar button{
+  width:auto;
+  flex:1 1 120px;
+  text-align:center;
+ }
+
+ .page-content{width:100%}
+}
+
+@media(max-width:600px){
+ header{padding:17px}
+ main{margin-top:15px}
+ .card,.stat{padding:14px}
+ .header{
+  align-items:flex-start;
+  flex-direction:column;
+ }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -107,6 +448,7 @@
    <h1>Family360</h1>
    <p>Your family expense manager</p>
   </div>
+
   <div class="header-actions">
    <label class="family-picker" for="familySelect">
     Family
@@ -119,30 +461,41 @@
 
 <main>
 <div class="app-layout">
- <nav class="sidebar">
-  <div class="sidebar-title">FAMILY360</div>
-  <button class="active" data-page="dashboard">▦ Dashboard</button>
-  <button data-page="expenses">↗ Expenses</button>
-  <button data-page="people">♙ People</button>
-  <button data-page="reports">▤ Reports</button>
-  <button data-page="settings">⚙ Settings</button>
- </nav>
 
- <div class="page-content">
+<nav class="sidebar">
+ <div class="sidebar-title">FAMILY360</div>
+ <button class="active" data-page="dashboard">▦ Dashboard</button>
+ <button data-page="expenses">↗ Expenses</button>
+ <button data-page="people">♙ People</button>
+ <button data-page="reports">▤ Reports</button>
+ <button data-page="settings">⚙ Settings</button>
+</nav>
+
+<div class="page-content">
+
+<!-- DASHBOARD -->
 
 <section id="dashboard">
  <h2>Family Dashboard</h2>
  <div class="grid" id="stats"></div>
+
  <div class="card">
   <h3>Family Members</h3>
   <div class="grid" id="memberCards"></div>
  </div>
+
  <div class="card">
   <h3>Recent Purchases</h3>
   <div class="table-wrap">
    <table>
     <thead>
-     <tr><th>Purchase</th><th>Person</th><th>Category</th><th>Amount</th><th>Date</th></tr>
+     <tr>
+      <th>Purchase</th>
+      <th>Person</th>
+      <th>Category</th>
+      <th>Amount</th>
+      <th>Date</th>
+     </tr>
     </thead>
     <tbody id="recent"></tbody>
    </table>
@@ -150,28 +503,37 @@
  </div>
 </section>
 
+<!-- EXPENSES -->
+
 <section id="expenses" class="hidden">
  <h2>Expenses</h2>
+
  <div class="card">
   <h3>Add a Purchase</h3>
+
   <form id="expenseForm">
    <div class="fields">
+
     <div class="field">
      <label for="description">Purchase name</label>
      <input id="description" required maxlength="100" placeholder="Example: Groceries">
     </div>
+
     <div class="field">
      <label for="amount">Amount ($)</label>
      <input id="amount" type="number" min=".01" step=".01" required>
     </div>
+
     <div class="field">
      <label for="person">Purchased by</label>
      <select id="person" required></select>
     </div>
+
     <div class="field">
      <label for="category">Category</label>
      <select id="category" required></select>
     </div>
+
     <div class="field">
      <label for="type">Expense type</label>
      <select id="type">
@@ -179,20 +541,32 @@
       <option value="household">Household</option>
      </select>
     </div>
+
     <div class="field">
      <label for="date">Date</label>
      <input id="date" type="date" required>
     </div>
+
    </div>
+
    <button type="submit">Add Purchase</button>
   </form>
  </div>
+
  <div class="card">
   <h3>Full Expense History</h3>
   <div class="table-wrap">
    <table>
     <thead>
-     <tr><th>Purchase</th><th>Person</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr>
+     <tr>
+      <th>Purchase</th>
+      <th>Person</th>
+      <th>Category</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Action</th>
+     </tr>
     </thead>
     <tbody id="history"></tbody>
    </table>
@@ -200,11 +574,19 @@
  </div>
 </section>
 
+<!-- PEOPLE -->
+
 <section id="people" class="hidden">
  <h2>Manage Family Members</h2>
+
  <div class="card">
-  <p class="muted">Add people, change names, or archive a person. Archived people's old purchases remain available in reports.</p>
+  <p class="muted">
+   Add people, change names, or archive a person.
+   Archived people's old purchases remain available in reports.
+  </p>
+
   <div id="peopleList"></div>
+
   <form id="addPerson">
    <div class="field">
     <label for="newPerson">New person's name</label>
@@ -215,12 +597,20 @@
  </div>
 </section>
 
+<!-- REPORTS -->
+
 <section id="reports" class="hidden">
  <h2>Family Spending Reports</h2>
+
  <div class="card">
   <h3>📊 Monthly, Quarterly & Yearly Reports</h3>
-  <p class="muted">Choose a reporting period to see family spending, individual totals, category details, and average monthly spending.</p>
+  <p class="muted">
+   Choose a reporting period to see family spending,
+   individual totals, category details, and average monthly spending.
+  </p>
+
   <div class="report-controls">
+
    <div class="field">
     <label for="reportPeriod">Report type</label>
     <select id="reportPeriod">
@@ -229,10 +619,12 @@
      <option value="year">Yearly Report</option>
     </select>
    </div>
+
    <div class="field" id="monthWrap">
     <label for="exportMonth">Choose month</label>
     <select id="exportMonth"></select>
    </div>
+
    <div class="field" id="quarterWrap">
     <label for="exportQuarter">Choose quarter</label>
     <select id="exportQuarter">
@@ -242,11 +634,14 @@
      <option value="4">Q4 - October to December</option>
     </select>
    </div>
+
    <div class="field">
     <label for="exportYear">Choose year</label>
     <select id="exportYear"></select>
    </div>
+
   </div>
+
   <div class="report-actions">
    <div class="field">
     <label for="exportFormat">Print / Export Options</label>
@@ -257,26 +652,38 @@
     </select>
    </div>
    <br>
-   <button id="exportButton">Export Selected Report</button>
+   <button id="exportButton" type="button">Export Selected Report</button>
   </div>
+
   <div id="monthlyReportPreview"></div>
  </div>
+
  <div class="card">
   <h3>Individual Spending Reports</h3>
+
   <div class="field">
    <label for="reportPerson">Choose a person</label>
    <select id="reportPerson"></select>
   </div>
+
   <div id="personReport"></div>
  </div>
 </section>
 
+<!-- SETTINGS -->
+
 <section id="settings" class="hidden">
  <h2>Settings</h2>
+
  <div class="card">
   <h3>Manage Categories</h3>
-  <p class="muted">Create your own categories for purchases. Examples: Groceries, Clothing, School, Travel, Technology.</p>
+  <p class="muted">
+   Create your own categories for purchases.
+   Examples: Groceries, Clothing, School, Travel, Technology.
+  </p>
+
   <div id="categoryList"></div>
+
   <form id="addCategory">
    <div class="field">
     <label for="newCategory">New category</label>
@@ -285,19 +692,25 @@
    <button type="submit">+ Add Category</button>
   </form>
  </div>
+
  <div class="card">
   <h3>Manage Expense History</h3>
   <p>Delete one purchase from the Expenses page, or restart your expense tracking below.</p>
-  <div class="notice">Clearing history permanently removes every saved purchase from this browser. It does not remove family members or categories.</div>
+  <div class="notice">
+   Clearing history permanently removes every saved purchase from this browser.
+   It does not remove family members or categories.
+  </div>
   <br>
   <button class="danger" id="clearHistory">Clear All Expense History</button>
  </div>
+
  <div class="card">
   <h3>Backup Your Data</h3>
-  <p class="muted">Download a backup before making major changes.</p>
+  <p class="muted">Download a backup of all your families and their information.</p>
   <button class="secondary" id="backup">Download Backup</button>
  </div>
 </section>
+
 </div>
 </div>
 </main>
@@ -320,7 +733,10 @@ const MONTHS=[
 ];
 
 const today=()=>new Date().toISOString().slice(0,10);
-const id=()=>crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random();
+
+const id=()=>window.crypto?.randomUUID
+ ?window.crypto.randomUUID()
+ :"id-"+Date.now()+"-"+Math.random();
 
 function fresh(){
  return {
@@ -410,7 +826,7 @@ function loadFamilyStore(){
    }
   }
  }catch(e){
-  alert("Your family list could not be read. The existing family data will be kept as the starting family.");
+  alert("Your family list could not be read. Your existing starting family will be kept.");
  }
 
  const first={id:id(),name:"My Family",data:load()};
@@ -424,14 +840,15 @@ let familyStore=loadFamilyStore();
 let currentFamilyId=familyStore.currentId;
 let data=familyStore.families.find(f=>f.id===currentFamilyId).data;
 
-const $=id=>document.getElementById(id);
+const $=elementId=>document.getElementById(elementId);
+
 const active=()=>data.members.filter(m=>!m.archived);
-const member=id=>data.members.find(m=>m.id===id);
-const personName=id=>member(id)?.name||"Former Member";
+const member=memberId=>data.members.find(m=>m.id===memberId);
+const personName=memberId=>member(memberId)?.name||"Former Member";
 
 const MEMBER_COLORS=[
- "#2563eb","#e05252","#119b72","#9b59b6",
- "#e58b24","#d34b91","#168caa","#65752c"
+ "#72a9ff","#ff8585","#54d6a3","#c5a0ff",
+ "#ffc078","#f18bc0","#62c9df","#c4d47c"
 ];
 
 function memberColor(memberId){
@@ -439,15 +856,15 @@ function memberColor(memberId){
  return MEMBER_COLORS[(index<0?0:index)%MEMBER_COLORS.length];
 }
 
-function personLabel(memberId){
- return `<strong style="color:memberColor(memberId)">{esc(personName(memberId))}</strong>`;
-}
-
 const money=n=>"$"+Number(n||0).toFixed(2);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
+
+function personLabel(memberId){
+ return `<strong style="color:${memberColor(memberId)}">${esc(personName(memberId))}</strong>`;
+}
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(data));
@@ -464,7 +881,7 @@ function renderFamilyPicker(){
  if(!picker)return;
 
  picker.innerHTML=familyStore.families.map(f=>
-  `<option value="esc(f.id)">{esc(f.name)}</option>`
+  `<option value="${esc(f.id)}">${esc(f.name)}</option>`
  ).join("");
 
  picker.value=currentFamilyId;
@@ -524,27 +941,27 @@ function renderSelects(){
  let oldr=r.value;
 
  p.innerHTML=active().map(m=>
-  `<option value="m.id">{esc(m.name)}</option>`
+  `<option value="${esc(m.id)}">${esc(m.name)}</option>`
  ).join("");
 
  r.innerHTML=data.members.map(m=>
-  `<option value="m.id">{esc(m.name)}${m.archived?" (archived)":""}</option>`
+  `<option value="${esc(m.id)}">${esc(m.name)}${m.archived?" (archived)":""}</option>`
  ).join("");
 
  if(active().some(m=>m.id===old))p.value=old;
  if(data.members.some(m=>m.id===oldr))r.value=oldr;
 
  $("category").innerHTML=data.categories.map(c=>
-  `<option value="esc(c.name)">{esc(c.name)}</option>`
+  `<option value="${esc(c.name)}">${esc(c.name)}</option>`
  ).join("");
 }
 
 function renderDashboard(){
- let total=data.expenses.reduce((s,e)=>s+e.amount,0);
+ let total=data.expenses.reduce((s,e)=>s+Number(e.amount),0);
 
  let individual=data.expenses
   .filter(e=>e.type==="individual")
-  .reduce((s,e)=>s+e.amount,0);
+  .reduce((s,e)=>s+Number(e.amount),0);
 
  $("stats").innerHTML=`
  <div class="stat"><p>Household Total</p><strong>${money(total)}</strong></div>
@@ -555,10 +972,10 @@ function renderDashboard(){
  $("memberCards").innerHTML=active().map(m=>{
   let n=data.expenses
    .filter(e=>e.memberId===m.id&&e.type==="individual")
-   .reduce((s,e)=>s+e.amount,0);
+   .reduce((s,e)=>s+Number(e.amount),0);
 
   return `<div class="stat person">
-   <p style="color:memberColor(m.id);font-weight:bold">{esc(m.name)}</p>
+   <p style="color:${memberColor(m.id)};font-weight:bold">${esc(m.name)}</p>
    <strong>${money(n)}</strong>
    <p class="muted">Individual purchases</p>
   </div>`;
@@ -634,9 +1051,12 @@ function renderReport(){
 
  let total=purchases
   .filter(e=>e.type==="individual")
-  .reduce((s,e)=>s+e.amount,0);
+  .reduce((s,e)=>s+Number(e.amount),0);
 
- let months=new Set(purchases.map(e=>e.date.slice(0,7))).size;
+ let months=new Set(
+  purchases.filter(e=>e.type==="individual").map(e=>e.date.slice(0,7))
+ ).size;
+
  let average=months?total/months:0;
 
  let html=`
@@ -649,15 +1069,15 @@ function renderReport(){
 
  data.categories.forEach(c=>{
   let items=purchases.filter(e=>e.category===c.name);
-  let sum=items.reduce((s,e)=>s+e.amount,0);
+  let sum=items.reduce((s,e)=>s+Number(e.amount),0);
 
   html+=`<div class="category-card">
-   <div class="category-line"><strong>esc(c.name)</strong><strong>{money(sum)}</strong></div>`;
+   <div class="category-line"><strong>${esc(c.name)}</strong><strong>${money(sum)}</strong></div>`;
 
   html+=items.length
    ?items.map(e=>
     `<div class="category-line">
-     <span>esc(e.description)<spanclass="muted">({esc(e.date)})</span></span>
+     <span>${esc(e.description)} <span class="muted">(${esc(e.date)})</span></span>
      <strong>${money(e.amount)}</strong>
     </div>`
    ).join("")
@@ -676,7 +1096,7 @@ function initReportSelectors(){
  const currentMonth=String(new Date().getMonth()+1).padStart(2,"0");
 
  $("exportMonth").innerHTML=MONTHS.map((m,i)=>
-  `<option value="String(i+1).padStart(2,"0")">{m}</option>`
+  `<option value="${String(i+1).padStart(2,"0")}">${m}</option>`
  ).join("");
 
  $("exportMonth").value=currentMonth;
@@ -694,7 +1114,7 @@ function updateYearOptions(preferredYear){
  });
 
  $("exportYear").innerHTML=[...years].sort((a,b)=>b-a)
-  .map(y=>`<option value="y">{y}</option>`).join("");
+  .map(y=>`<option value="${y}">${y}</option>`).join("");
 
  const wanted=preferredYear||currentValue||String(new Date().getFullYear());
 
@@ -752,8 +1172,8 @@ function getMonthlyReportData(){
 
   const month=e.date.slice(0,7);
 
-  return month>=`period.year-{period.start}`&&
-         month<=`period.year-{period.end}`;
+  return month>=`${period.year}-${period.start}`&&
+         month<=`${period.year}-${period.end}`;
  }).sort((a,b)=>a.date.localeCompare(b.date));
 
  const people=data.members.map(person=>{
@@ -814,6 +1234,7 @@ function renderMonthlyReport(){
   <h2>${esc(report.label)} Family Report</h2>
   <p class="muted">Spending summary for the selected reporting period.</p>
  </div>
+
  <div class="grid">
   <div class="stat report-stat"><p>Family Spending</p><strong>${money(report.total)}</strong></div>
   <div class="stat"><p>Average Monthly Family Spending</p><strong>${money(report.monthlyAverage)}</strong></div>
@@ -1022,8 +1443,8 @@ function render(){
  renderMonthlyReport();
 }
 
-function renamePerson(id,name){
- let m=member(id);
+function renamePerson(memberId,name){
+ let m=member(memberId);
  let v=name.trim();
 
  if(!m||m.archived)return;
@@ -1039,8 +1460,8 @@ function renamePerson(id,name){
  render();
 }
 
-function archivePerson(id){
- let m=member(id);
+function archivePerson(memberId){
+ let m=member(memberId);
 
  if(!m||m.archived)return;
 
@@ -1051,8 +1472,8 @@ function archivePerson(id){
  render();
 }
 
-function renameCategory(id,name){
- let c=data.categories.find(x=>x.id===id);
+function renameCategory(categoryId,name){
+ let c=data.categories.find(x=>x.id===categoryId);
  let v=name.trim();
 
  if(!c)return;
@@ -1063,7 +1484,7 @@ function renameCategory(id,name){
   return;
  }
 
- if(data.categories.some(x=>x.id!==id&&x.name.toLowerCase()===v.toLowerCase())){
+ if(data.categories.some(x=>x.id!==categoryId&&x.name.toLowerCase()===v.toLowerCase())){
   alert("That category already exists.");
   renderCategories();
   return;
@@ -1080,8 +1501,8 @@ function renameCategory(id,name){
  render();
 }
 
-function deleteCategory(id){
- let c=data.categories.find(x=>x.id===id);
+function deleteCategory(categoryId){
+ let c=data.categories.find(x=>x.id===categoryId);
 
  if(!c)return;
 
@@ -1092,19 +1513,19 @@ function deleteCategory(id){
 
  if(!confirm(`Delete category ${c.name}?`))return;
 
- data.categories=data.categories.filter(x=>x.id!==id);
+ data.categories=data.categories.filter(x=>x.id!==categoryId);
  save();
  render();
 }
 
-function deleteExpense(id){
- let e=data.expenses.find(x=>x.id===id);
+function deleteExpense(expenseId){
+ let e=data.expenses.find(x=>x.id===expenseId);
 
  if(!e)return;
 
  if(!confirm(`Delete ${e.description}?`))return;
 
- data.expenses=data.expenses.filter(x=>x.id!==id);
+ data.expenses=data.expenses.filter(x=>x.id!==expenseId);
  save();
  render();
 }
@@ -1123,8 +1544,9 @@ $("expenseForm").addEventListener("submit",ev=>{
  let description=$("description").value.trim();
  let amount=Number($("amount").value);
  let memberId=$("person").value;
+ let date=$("date").value;
 
- if(!description||!Number.isFinite(amount)||amount<=0||!memberId){
+ if(!description||!Number.isFinite(amount)||amount<=0||!memberId||!date){
   alert("Check the purchase details.");
   return;
  }
@@ -1136,7 +1558,7 @@ $("expenseForm").addEventListener("submit",ev=>{
   memberId,
   category:$("category").value,
   type:$("type").value,
-  date:$("date").value
+  date
  });
 
  save();
@@ -1207,7 +1629,14 @@ $("clearHistory").addEventListener("click",()=>{
 });
 
 $("backup").addEventListener("click",()=>{
- let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ save();
+
+ const backup={
+  currentFamilyId,
+  families:familyStore.families
+ };
+
+ let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
 
@@ -1221,12 +1650,14 @@ $("backup").addEventListener("click",()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-document.querySelectorAll("nav button").forEach(b=>{
+/* LEFT MENU NAVIGATION */
+
+document.querySelectorAll(".sidebar button").forEach(b=>{
  b.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".sidebar button").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");
 
-  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.querySelectorAll(".page-content section").forEach(s=>s.classList.add("hidden"));
 
   $(b.dataset.page).classList.remove("hidden");
   render();
@@ -1239,7 +1670,7 @@ $("date").value=today();
 initReportSelectors();
 updateReportControls();
 render();
+
 </script>
 </body>
 </html>
-
