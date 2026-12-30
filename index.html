@@ -6,150 +6,96 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family360</title>
 <style>
-:root{
- --navy:#071923;--navy-2:#0d2930;--panel:#0d3034;
- --panel-2:#123b3d;--gold:#d6b45d;--gold-light:#f0d58c;
- --emerald:#16845a;--emerald-light:#20a873;
- --text:#f2f7f4;--muted:#afc2ba;
- --line:rgba(214,180,93,.28);--red:#d9535d;
- --purple:#a78bfa;--teal:#36c6b2;--orange:#f0a34a;
- --pink:#e879b5;
+
+/* LEFT SIDEBAR NAVIGATION */
+
+.app-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 1400px;
+  margin: 25px auto;
+  padding: 0 18px;
 }
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--navy)}
-body{
- margin:0;min-height:100vh;
- background:
-  linear-gradient(rgba(5,15,27,.68),rgba(5,20,28,.78)),
-  url("family360-twilight.png") center center / cover fixed no-repeat;
- color:var(--text);font-family:Arial,sans-serif;position:relative;
+
+.sidebar {
+  width: 225px;
+  min-width: 225px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 13px;
+  background: rgba(7, 25, 35, 0.78);
+  border: 1px solid rgba(214, 180, 93, 0.35);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 20px;
 }
-body::before{
- content:"";position:fixed;inset:0;pointer-events:none;
- z-index:0;opacity:.20;
- background-image:
-  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260'%3E%3Cg fill='none' stroke='%23c5a45d' stroke-width='1.5' opacity='.8'%3E%3Cpath d='M15 210 L70 175 L115 190 L165 125 L210 145 L275 65'/%3E%3Cpath d='M15 225H300 M15 35V225' opacity='.35'/%3E%3Cpath d='M35 200V225 M85 185V225 M135 155V225 M185 130V225 M235 105V225' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23c5a45d' opacity='.75'%3E%3Ccircle cx='70' cy='175' r='4'/%3E%3Ccircle cx='165' cy='125' r='4'/%3E%3Ccircle cx='275' cy='65' r='4'/%3E%3C/g%3E%3Ctext x='225' y='245' font-size='23' fill='%23c5a45d'%3E$%3C/text%3E%3C/svg%3E");
- background-size:42px 42px,42px 42px,320px 260px;
- background-repeat:repeat;
+
+.sidebar-title {
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 8px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
 }
-header,main,footer{position:relative;z-index:1}
-header{
- background:linear-gradient(110deg,#071923,#104b3b 65%,#92702d);
- color:var(--text);padding:24px;
- border-bottom:1px solid rgba(240,213,140,.42);
- box-shadow:0 8px 28px rgba(0,0,0,.24)
+
+.sidebar button {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
 }
-.header{
- max-width:1100px;margin:auto;display:flex;
- justify-content:space-between;align-items:center;gap:15px
+
+.sidebar button:hover {
+  background: rgba(214, 180, 93, 0.12);
+  transform: translateX(3px);
 }
-header h1{margin:0;color:var(--gold-light);letter-spacing:.3px}
-header p{margin:5px 0 0;color:#d2e0d8;font-size:13px}
-.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.family-picker{
- display:flex;align-items:center;gap:8px;
- color:var(--gold-light);font-weight:bold
+
+.sidebar button.active {
+  background: linear-gradient(110deg, #d6b45d, #a98131);
+  color: #14251f;
+  border-color: var(--gold-light);
 }
-.family-picker select{min-width:160px;width:auto;padding:10px}
-main{max-width:1100px;margin:25px auto;padding:0 16px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-button{
- border:1px solid rgba(240,213,140,.55);border-radius:9px;
- padding:11px 15px;background:linear-gradient(135deg,#17734f,#10513e);
- color:#fff;font-weight:bold;cursor:pointer;
- transition:transform .15s,opacity .15s,box-shadow .15s;
- box-shadow:0 3px 10px rgba(0,0,0,.14)
+
+.page-content {
+  flex: 1;
+  min-width: 0;
 }
-button:hover{
- opacity:1;transform:translateY(-1px);
- box-shadow:0 5px 16px rgba(214,180,93,.18)
-}
-button.secondary{background:#183b3d;color:var(--gold-light);border-color:var(--line)}
-button.danger{background:linear-gradient(135deg,#a8323e,#7e2632);border-color:#e17b83}
-button.small{padding:7px 10px;font-size:12px}
-nav button{background:rgba(10,37,43,.9);color:#dce9e2;border:1px solid var(--line)}
-nav button.active{background:linear-gradient(135deg,#d6b45d,#a98131);color:#14251f;border-color:#f0d58c}
-.card,.stat{
- background:linear-gradient(145deg,rgba(13,48,52,.96),rgba(9,36,42,.96));
- color:var(--text);border:1px solid var(--line);
- border-radius:14px;padding:18px;margin-bottom:16px;
- box-shadow:0 8px 25px rgba(0,0,0,.20)
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.stat p{color:var(--muted);margin:0 0 9px}
-.stat strong{font-size:24px;color:#f4f7f4}
-#stats .stat:nth-child(1){border-top:4px solid var(--gold)}
-#stats .stat:nth-child(2){border-top:4px solid var(--teal)}
-#stats .stat:nth-child(3){border-top:4px solid var(--orange)}
-#stats .stat:nth-child(4){border-top:4px solid var(--pink)}
-.person{border-top:4px solid var(--purple)}
-form{display:grid;gap:12px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.field{display:grid;gap:6px}
-label{font-size:13px;font-weight:bold;color:#dce9e2}
-input,select,textarea{
- width:100%;padding:12px;border:1px solid rgba(214,180,93,.35);
- border-radius:8px;background:#102f35;font-size:15px;color:#f7faf8
-}
-input::placeholder,textarea::placeholder{color:#9db2a8}
-input:focus,select:focus,textarea:focus{
- outline:2px solid rgba(32,168,115,.5);border-color:var(--gold)
-}
-select option{background:#102f35;color:#f7faf8}
-.hidden{display:none!important}
-.muted{color:var(--muted)!important}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:600px;color:var(--text)}
-th,td{
- text-align:left;padding:11px 9px;
- border-bottom:1px solid rgba(255,255,255,.10);font-size:14px
-}
-th{color:var(--gold-light);font-size:12px;background:rgba(214,180,93,.08)}
-td{color:#e8f0eb}
-tbody tr:hover{background:rgba(32,168,115,.09)}
-.member-row{display:flex;gap:9px;align-items:center;margin:10px 0;flex-wrap:wrap}
-.member-row input{flex:1;min-width:140px}
-.category-card{
- padding:14px;background:rgba(18,59,61,.78);
- border:1px solid var(--line);border-radius:11px;
- margin:12px 0;color:var(--text)
-}
-.category-line{
- display:flex;justify-content:space-between;gap:12px;
- padding:9px 0;border-bottom:1px solid rgba(255,255,255,.10)
-}
-.category-line:last-child{border-bottom:0}
-.notice{
- padding:13px;border-radius:9px;background:rgba(128,94,31,.18);
- border:1px solid rgba(214,180,93,.42);
- color:#f2e5bd;font-size:13px;line-height:1.5
-}
-.empty{text-align:center;color:var(--muted);padding:20px}
-.report-controls{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:13px;margin:16px 0
-}
-.report-heading{
- padding:15px;border-radius:11px;
- background:linear-gradient(110deg,rgba(23,115,79,.35),rgba(169,129,49,.20));
- border:1px solid var(--line);margin:15px 0
-}
-.report-heading h2{color:var(--gold-light)}
-.report-stat{border-top:4px solid var(--teal)}
-.report-person{border-left:4px solid var(--gold)}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-h2,h3,h4{color:var(--gold-light)}
-p{line-height:1.5}
-hr{border:0;border-top:1px solid var(--line)}
-a{color:var(--gold-light)}
-*{scrollbar-color:#9b7b3c #102b32}
-@media(max-width:600px){
- header{padding:17px}
- main{margin-top:15px}
- .card,.stat{padding:14px}
- .header{align-items:flex-start;flex-direction:column}
+
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-title {
+    width: 100%;
+  }
+
+  .sidebar button {
+    width: auto;
+    flex: 1 1 120px;
+    text-align: center;
+  }
+
+  .page-content {
+    width: 100%;
+  }
 }
 </style>
 </head>
@@ -172,13 +118,17 @@ a{color:var(--gold-light)}
 </header>
 
 <main>
-<nav>
- <button class="active" data-page="dashboard">Dashboard</button>
- <button data-page="expenses">Expenses</button>
- <button data-page="people">People</button>
- <button data-page="reports">Reports</button>
- <button data-page="settings">Settings</button>
-</nav>
+<div class="app-layout">
+ <nav class="sidebar">
+  <div class="sidebar-title">FAMILY360</div>
+  <button class="active" data-page="dashboard">▦ Dashboard</button>
+  <button data-page="expenses">↗ Expenses</button>
+  <button data-page="people">♙ People</button>
+  <button data-page="reports">▤ Reports</button>
+  <button data-page="settings">⚙ Settings</button>
+ </nav>
+
+ <div class="page-content">
 
 <section id="dashboard">
  <h2>Family Dashboard</h2>
@@ -348,6 +298,8 @@ a{color:var(--gold-light)}
   <button class="secondary" id="backup">Download Backup</button>
  </div>
 </section>
+</div>
+</div>
 </main>
 
 <footer>Family360 · Family Expense Manager</footer>
